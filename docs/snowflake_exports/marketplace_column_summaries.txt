@@ -1,0 +1,328 @@
+Column summaries for: US_CONSUMER_CREDIT_TRENDS_DEMOSAMPLE.dataset.CREDITTRENDSSAMPLE_VIEW
+
+Column: STATE
+- dtype: object
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 7
+- sample_values: ['AL', 'AL', 'AL', 'AL', 'AL']
+
+Column: ZIP
+- dtype: object
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 95
+- sample_values: ['35110', '35017', '35079', '35160', '35177']
+
+Column: PRODUCTCATEGORY
+- dtype: object
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 7
+- sample_values: ['CFI', 'CFI', 'CFI', 'CFI', 'CFI']
+
+Column: ORIGINATIONVINTAGE
+- dtype: object
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 18
+- sample_values: ['2021Q1', '2020Q4', '2020Q4', '2020Q4', '2020Q4']
+
+Column: ORIGINATIONRISKSCORE
+- dtype: object
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 9
+- sample_values: ['580-619', '530-579', '620-659', '580-619', '300-529']
+
+Column: CURRENTRISKSCORE
+- dtype: object
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 9
+- sample_values: ['580-619', '530-579', '580-619', '580-619', '530-579']
+
+Column: TERM
+- dtype: object
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 5
+- sample_values: ['7-12', '7-12', '7-12', '25-59', '7-12']
+
+Column: CONSUMERAGE
+- dtype: object
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 7
+- sample_values: ['45-54', '45-54', '35-44', '65-74', '<=24']
+
+Column: N_ACCTS
+- dtype: int8
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 22
+- sample_values: ['29', '6', '4', '7', '6']
+- min: 4
+- max: 34
+- mean: 9.83
+
+Column: N_CUR
+- dtype: int8
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 20
+- sample_values: ['26', '4', '2', '4', '3']
+- min: 2
+- max: 32
+- mean: 7.13
+
+Column: N_030
+- dtype: int8
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 4
+- sample_values: ['0', '0', '0', '0', '0']
+- min: 0
+- max: 3
+- mean: 0.19
+
+Column: N_060
+- dtype: int8
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 2
+- sample_values: ['0', '0', '0', '0', '1']
+- min: 0
+- max: 1
+- mean: 0.07
+
+Column: N_090
+- dtype: int8
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 2
+- sample_values: ['0', '0', '0', '0', '0']
+- min: 0
+- max: 2
+- mean: 0.04
+
+Column: N_120
+- dtype: int8
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 4
+- sample_values: ['0', '0', '0', '0', '0']
+- min: 0
+- max: 3
+- mean: 0.12
+
+Column: N_FCS
+- dtype: int8
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 1
+- sample_values: ['0', '0', '0', '0', '0']
+- min: 0
+- max: 0
+- mean: 0.0
+
+Column: N_SVR
+- dtype: int8
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 1
+- sample_values: ['0', '0', '0', '0', '0']
+- min: 0
+- max: 0
+- mean: 0.0
+
+Column: N_CLOSED_POSITIVE
+- dtype: int8
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 7
+- sample_values: ['3', '2', '2', '3', '2']
+- min: 0
+- max: 6
+- mean: 2.27
+
+Column: N_BKR
+- dtype: int8
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 1
+- sample_values: ['0', '0', '0', '0', '0']
+- min: 0
+- max: 0
+- mean: 0.0
+
+Column: N_MISC
+- dtype: int8
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 3
+- sample_values: ['0', '0', '0', '0', '0']
+- min: -1
+- max: 1
+- mean: 0.0
+
+Column: TOTAL_BALANCE
+- dtype: int32
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 84
+- sample_values: ['26934', '4111', '1955', '27372', '1542']
+- min: 0
+- max: 34102
+- mean: 5226.88
+
+Column: BAL_CUR
+- dtype: int16
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 83
+- sample_values: ['23973', '2806', '1100', '16672', '1142']
+- min: 0
+- max: 31639
+- mean: 3979.31
+
+Column: BAL_030
+- dtype: int16
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 11
+- sample_values: ['0', '0', '0', '0', '0']
+- min: 0
+- max: 3314
+- mean: 140.06
+
+Column: BAL_060
+- dtype: int16
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 7
+- sample_values: ['0', '0', '0', '0', '0']
+- min: 0
+- max: 1222
+- mean: 47.68
+
+Column: BAL_090
+- dtype: int16
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 3
+- sample_values: ['0', '0', '0', '0', '0']
+- min: 0
+- max: 1712
+- mean: 31.26
+
+Column: BAL_120
+- dtype: int16
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 7
+- sample_values: ['0', '0', '0', '0', '0']
+- min: 0
+- max: 2357
+- mean: 90.65
+
+Column: BAL_FCS
+- dtype: int8
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 1
+- sample_values: ['0', '0', '0', '0', '0']
+- min: 0
+- max: 0
+- mean: 0.0
+
+Column: BAL_SVR
+- dtype: int8
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 1
+- sample_values: ['0', '0', '0', '0', '0']
+- min: 0
+- max: 0
+- mean: 0.0
+
+Column: BAL_CLOSED_POSITIVE
+- dtype: int16
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 50
+- sample_values: ['2961', '1305', '855', '10700', '400']
+- min: 0
+- max: 10700
+- mean: 957.92
+
+Column: BAL_BKR
+- dtype: int8
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 1
+- sample_values: ['0', '0', '0', '0', '0']
+- min: 0
+- max: 0
+- mean: 0.0
+
+Column: BAL_MISC
+- dtype: int8
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 1
+- sample_values: ['0', '0', '0', '0', '0']
+- min: 0
+- max: 0
+- mean: 0.0
+
+Column: PMT
+- dtype: int16
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 77
+- sample_values: ['2765', '427', '178', '787', '247']
+- min: 0
+- max: 3562
+- mean: 431.03
+
+Column: HIGHCREDIT
+- dtype: int32
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 97
+- sample_values: ['22003', '4096', '1320', '16657', '1862']
+- min: 572
+- max: 180337
+- mean: 22899.14
+
+Column: N_POS_BAL
+- dtype: int8
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 19
+- sample_values: ['26', '4', '2', '4', '3']
+- min: 0
+- max: 32
+- mean: 4.31
+
+Column: META_REVISION
+- dtype: object
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 1
+- sample_values: ['SAMPLE_REVISION', 'SAMPLE_REVISION', 'SAMPLE_REVISION', 'SAMPLE_REVISION', 'SAMPLE_REVISION']
+
+Column: META_FILENAME
+- dtype: object
+- non_null_count: 100
+- null_count: 0
+- distinct_count: 1
+- sample_values: ['sample.csv', 'sample.csv', 'sample.csv', 'sample.csv', 'sample.csv']
+
+Column: META_FILE_ROW_NUMBER
+- dtype: float64
+- non_null_count: 0
+- null_count: 100
+- distinct_count: 0
+- sample_values: []

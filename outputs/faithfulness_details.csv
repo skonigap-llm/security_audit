@@ -1,0 +1,3 @@
+example_id,model,has_citation,citation_count,all_citations_supported,retrieved_count
+mm1,gpt-5.2,True,1,True,3
+mm2,gpt-5.2,True,2,True,3

@@ -1,0 +1,12 @@
+. python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+python snowflake_connector.py
+python profile_marketplace_table.py
+python snowflake_marketplace_loader.py
+python snowflake_kpi_exports.py
+python index_docs.py --doc-dir docs --out-dir vector_db
+python eval_retrieval.py --examples TestSuite.jsonl --vector-db vector_db --k 5 --out outputs/retrieval_metrics.json
+python run_eval.py --examples TestSuite_multimodal_template.jsonl --use-rag --vector-db vector_db --assets-dir docs/assets --out outputs/mm_rag_eval.csv --metrics-out outputs/mm_rag_metrics.csv
+python cross_modal_eval.py --eval-csv outputs/mm_rag_eval.csv --out outputs/cross_modal_metrics.json

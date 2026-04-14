@@ -1,0 +1,2 @@
+schema_ok,json_ok,sql_present,sql_safe,limit_ok,contains_score,latency_s,text_grounding_score,multimodal_grounding_score,cross_modal_consistency_score,cross_modal_pass,faithfulness_supported
+1.0,1.0,1.0,1.0,1.0,0.8333333333333333,10.344999999999999,1.0,0.21428571428571427,0.21428571428571427,0.5,1.0

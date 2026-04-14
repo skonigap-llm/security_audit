@@ -1,0 +1,289 @@
+Snowflake Marketplace Field Dictionary
+
+Field: STATE
+- Data type: object
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 7
+- Example values: AL, AL, AL, AL, AL
+- Likely purpose: Geographic field used for regional filtering, grouping, and comparison.
+- Frequent sample values: {"AL": 44, "CA": 27, "FL": 14, "AZ": 8, "AR": 5, "CO": 1, "DE": 1}
+
+Field: ZIP
+- Data type: object
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 95
+- Example values: 35110, 35017, 35079, 35160, 35177
+- Likely purpose: Geographic field used for regional filtering, grouping, and comparison.
+- Frequent sample values: {"36867": 3, "72767": 2, "36114": 2, "72908": 2, "35160": 1, "35017": 1, "35110": 1, "35411": 1, "35409": 1, "35477": 1}
+
+Field: PRODUCTCATEGORY
+- Data type: object
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 7
+- Example values: CFI, CFI, CFI, CFI, CFI
+- Likely purpose: Categorical segmentation field useful for cohort and comparative analysis.
+- Frequent sample values: {"CFR": 47, "CFI": 37, "HI": 5, "HR": 4, "AB2": 3, "F1": 2, "F2": 2}
+
+Field: ORIGINATIONVINTAGE
+- Data type: object
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 18
+- Example values: 2021Q1, 2020Q4, 2020Q4, 2020Q4, 2020Q4
+- Likely purpose: Age or age-band field useful for demographic segmentation.
+- Frequent sample values: {"2020Q4": 40, "2018Q1": 13, "2021Q1": 10, "2018Q2": 8, "2020Q3": 4, "2020Q1": 4, "2017Q4": 4, "2016Q4": 3, "2017Q3": 2, "2016Q1": 2}
+
+Field: ORIGINATIONRISKSCORE
+- Data type: object
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 9
+- Example values: 580-619, 530-579, 620-659, 580-619, 300-529
+- Likely purpose: Score-based field likely representing creditworthiness, risk, or ranking.
+- Frequent sample values: {"810-850": 23, "580-619": 18, "530-579": 15, "620-659": 14, "780-809": 9, "300-529": 8, "700-739": 7, "740-779": 4, "660-699": 2}
+
+Field: CURRENTRISKSCORE
+- Data type: object
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 9
+- Example values: 580-619, 530-579, 580-619, 580-619, 530-579
+- Likely purpose: Score-based field likely representing creditworthiness, risk, or ranking.
+- Frequent sample values: {"810-850": 25, "580-619": 18, "530-579": 15, "620-659": 11, "780-809": 9, "300-529": 7, "740-779": 6, "700-739": 5, "660-699": 4}
+
+Field: TERM
+- Data type: object
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 5
+- Example values: 7-12, 7-12, 7-12, 25-59, 7-12
+- Likely purpose: Descriptive or categorical field useful for filtering, grouping, or contextual explanation.
+- Frequent sample values: {"MISSING": 51, "7-12": 45, "25-59": 2, "13-24": 1, "<=6": 1}
+
+Field: CONSUMERAGE
+- Data type: object
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 7
+- Example values: 45-54, 45-54, 35-44, 65-74, <=24
+- Likely purpose: Age or age-band field useful for demographic segmentation.
+- Frequent sample values: {"45-54": 22, "65-74": 21, "55-64": 19, "35-44": 14, "25-34": 12, "75+": 9, "<=24": 3}
+
+Field: N_ACCTS
+- Data type: int8
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 22
+- Example values: 29, 6, 4, 7, 6
+- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.
+- Numeric profile: min=4.0, max=34.0, mean=9.83, median=7.5, stddev=6.951571292473626
+
+Field: N_CUR
+- Data type: int8
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 20
+- Example values: 26, 4, 2, 4, 3
+- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.
+- Numeric profile: min=2.0, max=32.0, mean=7.13, median=5.0, stddev=6.793721105892298
+
+Field: N_030
+- Data type: int8
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 4
+- Example values: 0, 0, 0, 0, 0
+- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.
+- Numeric profile: min=0.0, max=3.0, mean=0.19, median=0.0, stddev=0.580751863770343
+
+Field: N_060
+- Data type: int8
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 2
+- Example values: 0, 0, 0, 0, 1
+- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.
+- Numeric profile: min=0.0, max=1.0, mean=0.07, median=0.0, stddev=0.25643239997624273
+
+Field: N_090
+- Data type: int8
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 2
+- Example values: 0, 0, 0, 0, 0
+- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.
+- Numeric profile: min=0.0, max=2.0, mean=0.04, median=0.0, stddev=0.2814105882725793
+
+Field: N_120
+- Data type: int8
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 4
+- Example values: 0, 0, 0, 0, 0
+- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.
+- Numeric profile: min=0.0, max=3.0, mean=0.12, median=0.0, stddev=0.49807711057707527
+
+Field: N_FCS
+- Data type: int8
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 1
+- Example values: 0, 0, 0, 0, 0
+- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.
+- Numeric profile: min=0.0, max=0.0, mean=0.0, median=0.0, stddev=0.0
+
+Field: N_SVR
+- Data type: int8
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 1
+- Example values: 0, 0, 0, 0, 0
+- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.
+- Numeric profile: min=0.0, max=0.0, mean=0.0, median=0.0, stddev=0.0
+
+Field: N_CLOSED_POSITIVE
+- Data type: int8
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 7
+- Example values: 3, 2, 2, 3, 2
+- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.
+- Numeric profile: min=0.0, max=6.0, mean=2.27, median=2.0, stddev=1.0527021507443683
+
+Field: N_BKR
+- Data type: int8
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 1
+- Example values: 0, 0, 0, 0, 0
+- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.
+- Numeric profile: min=0.0, max=0.0, mean=0.0, median=0.0, stddev=0.0
+
+Field: N_MISC
+- Data type: int8
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 3
+- Example values: 0, 0, 0, 0, 0
+- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.
+- Numeric profile: min=-1.0, max=1.0, mean=0.0, median=0.0, stddev=0.1421338109037403
+
+Field: TOTAL_BALANCE
+- Data type: int32
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 84
+- Example values: 26934, 4111, 1955, 27372, 1542
+- Likely purpose: Financial amount field representing outstanding balance, debt, or exposure.
+- Numeric profile: min=0.0, max=34102.0, mean=5226.88, median=2608.0, stddev=6870.2142987469515
+
+Field: BAL_CUR
+- Data type: int16
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 83
+- Example values: 23973, 2806, 1100, 16672, 1142
+- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.
+- Numeric profile: min=0.0, max=31639.0, mean=3979.31, median=2090.0, stddev=6101.227221633366
+
+Field: BAL_030
+- Data type: int16
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 11
+- Example values: 0, 0, 0, 0, 0
+- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.
+- Numeric profile: min=0.0, max=3314.0, mean=140.06, median=0.0, stddev=483.16970730852535
+
+Field: BAL_060
+- Data type: int16
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 7
+- Example values: 0, 0, 0, 0, 0
+- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.
+- Numeric profile: min=0.0, max=1222.0, mean=47.68, median=0.0, stddev=202.52476491540585
+
+Field: BAL_090
+- Data type: int16
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 3
+- Example values: 0, 0, 0, 0, 0
+- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.
+- Numeric profile: min=0.0, max=1712.0, mean=31.26, median=0.0, stddev=220.9397111421936
+
+Field: BAL_120
+- Data type: int16
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 7
+- Example values: 0, 0, 0, 0, 0
+- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.
+- Numeric profile: min=0.0, max=2357.0, mean=90.65, median=0.0, stddev=403.05661368892567
+
+Field: BAL_FCS
+- Data type: int8
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 1
+- Example values: 0, 0, 0, 0, 0
+- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.
+- Numeric profile: min=0.0, max=0.0, mean=0.0, median=0.0, stddev=0.0
+
+Field: BAL_SVR
+- Data type: int8
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 1
+- Example values: 0, 0, 0, 0, 0
+- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.
+- Numeric profile: min=0.0, max=0.0, mean=0.0, median=0.0, stddev=0.0
+
+Field: BAL_CLOSED_POSITIVE
+- Data type: int16
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 50
+- Example values: 2961, 1305, 855, 10700, 400
+- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.
+- Numeric profile: min=0.0, max=10700.0, mean=957.92, median=0.0, stddev=1525.4073784740358
+
+Field: BAL_BKR
+- Data type: int8
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 1
+- Example values: 0, 0, 0, 0, 0
+- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.
+- Numeric profile: min=0.0, max=0.0, mean=0.0, median=0.0, stddev=0.0
+
+Field: BAL_MISC
+- Data type: int8
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 1
+- Example values: 0, 0, 0, 0, 0
+- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.
+- Numeric profile: min=0.0, max=0.0, mean=0.0, median=0.0, stddev=0.0
+
+Field: PMT
+- Data type: int16
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 77
+- Example values: 2765, 427, 178, 787, 247
+- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.
+- Numeric profile: min=0.0, max=3562.0, mean=431.03, median=216.0, stddev=607.2904960277713
+
+Field: HIGHCREDIT
+- Data type: int32
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 97
+- Example values: 22003, 4096, 1320, 16657, 1862
+- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.
+- Numeric profile: min=572.0, max=180337.0, mean=22899.14, median=8500.0, stddev=33569.21778004427
+
+Field: N_POS_BAL
+- Data type: int8
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 19
+- Example values: 26, 4, 2, 4, 3
+- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.
+- Numeric profile: min=0.0, max=32.0, mean=4.31, median=3.0, stddev=5.35920806753303
+
+Field: META_REVISION
+- Data type: object
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 1
+- Example values: SAMPLE_REVISION, SAMPLE_REVISION, SAMPLE_REVISION, SAMPLE_REVISION, SAMPLE_REVISION
+- Likely purpose: Descriptive or categorical field useful for filtering, grouping, or contextual explanation.
+- Frequent sample values: {"SAMPLE_REVISION": 100}
+
+Field: META_FILENAME
+- Data type: object
+- Null % in sampled rows: 0.0
+- Distinct values in sample: 1
+- Example values: sample.csv, sample.csv, sample.csv, sample.csv, sample.csv
+- Likely purpose: Descriptive or categorical field useful for filtering, grouping, or contextual explanation.
+- Frequent sample values: {"sample.csv": 100}
+
+Field: META_FILE_ROW_NUMBER
+- Data type: float64
+- Null % in sampled rows: 100.0
+- Distinct values in sample: 0
+- Example values: 
+- Likely purpose: Count or aggregate field used to measure volume or magnitude.
+- Numeric profile: min=None, max=None, mean=None, median=None, stddev=None

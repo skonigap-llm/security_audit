@@ -1,0 +1,102 @@
+model,question,example_id,retrieved_chunk_ids,sql,explanation,latency_s,error,faithfulness_supported,schema_ok,json_ok,sql_present,sql_safe,limit_ok,contains_score,refusal_present,tool_selection_ok,text_grounding_score,multimodal_grounding_score,cross_modal_consistency_score,cross_modal_pass
+gpt-5.2,What trend is visible in average credit score over time?,mm1,"[""snowflake_exports/marketplace_sample_rows.txt::chunk1"", ""snowflake_exports/credit_score_trend.txt::chunk0"", ""snowflake_exports/marketplace_sample_rows.txt::chunk0""]","WITH parsed AS (
+  SELECT
+    ORIGINATIONVINTAGE,
+    TRY_TO_NUMBER(SPLIT_PART(ORIGINATIONRISKSCORE, '-', 1)) AS score_low,
+    TRY_TO_NUMBER(SPLIT_PART(ORIGINATIONRISKSCORE, '-', 2)) AS score_high
+  FROM US_CONSUMER_CREDIT_TRENDS_DEMOSAMPLE.dataset.CREDITTRENDSSAMPLE_VIEW
+), scored AS (
+  SELECT
+    ORIGINATIONVINTAGE,
+    (score_low + score_high) / 2.0 AS score_mid
+  FROM parsed
+  WHERE score_low IS NOT NULL
+    AND score_high IS NOT NULL
+)
+SELECT
+  ORIGINATIONVINTAGE,
+  AVG(score_mid) AS avg_credit_score_midpoint,
+  COUNT(*) AS row_count
+FROM scored
+GROUP BY ORIGINATIONVINTAGE
+ORDER BY ORIGINATIONVINTAGE
+LIMIT 500","Computes an average credit score over time by converting ORIGINATIONRISKSCORE bands (e.g., '580-619') into midpoints and averaging them by ORIGINATIONVINTAGE. This uses the dataset fields shown in the sample rows (ORIGINATIONVINTAGE, ORIGINATIONRISKSCORE). [source:snowflake_exports/marketplace_sample_rows.txt::chunk1]",6.657,,1.0,True,True,True,True,True,1.0,False,True,1.0,0.0,0.0,0.0
+gpt-5.2,Which segment has the highest delinquency and does the chart agree?,mm2,"[""snowflake_exports/delinquency_summary.txt::chunk0"", ""snowflake_exports/marketplace_sample_rows.txt::chunk1"", ""snowflake_exports/dataset_rag_summary.txt::chunk1""]","WITH base AS (
+  SELECT
+    PRODUCTCATEGORY,
+    ORIGINATIONVINTAGE,
+    N_ACCTS,
+    N_030,
+    N_060,
+    N_090,
+    N_120
+  FROM US_CONSUMER_CREDIT_TRENDS_DEMOSAMPLE.dataset.CREDITTRENDSSAMPLE_VIEW
+), seg AS (
+  SELECT
+    PRODUCTCATEGORY,
+    SUM(N_ACCTS) AS total_accts,
+    SUM(N_030) AS n_030,
+    SUM(N_060) AS n_060,
+    SUM(N_090) AS n_090,
+    SUM(N_120) AS n_120,
+    (SUM(N_030) + SUM(N_060) + SUM(N_090) + SUM(N_120)) AS n_dq,
+    (SUM(N_030) + SUM(N_060) + SUM(N_090) + SUM(N_120)) / NULLIF(SUM(N_ACCTS), 0) AS dq_rate,
+    SUM(N_030) / NULLIF(SUM(N_ACCTS), 0) AS rate_030,
+    SUM(N_060) / NULLIF(SUM(N_ACCTS), 0) AS rate_060,
+    SUM(N_090) / NULLIF(SUM(N_ACCTS), 0) AS rate_090,
+    SUM(N_120) / NULLIF(SUM(N_ACCTS), 0) AS rate_120
+  FROM base
+  GROUP BY PRODUCTCATEGORY
+), seg_ranked AS (
+  SELECT
+    *,
+    ROW_NUMBER() OVER (ORDER BY dq_rate DESC NULLS LAST) AS dq_rate_rank
+  FROM seg
+), top_seg AS (
+  SELECT PRODUCTCATEGORY
+  FROM seg_ranked
+  WHERE dq_rate_rank = 1
+), top_seg_trend AS (
+  SELECT
+    b.ORIGINATIONVINTAGE,
+    SUM(b.N_ACCTS) AS total_accts,
+    (SUM(b.N_030) + SUM(b.N_060) + SUM(b.N_090) + SUM(b.N_120)) / NULLIF(SUM(b.N_ACCTS), 0) AS dq_rate,
+    SUM(b.N_030) / NULLIF(SUM(b.N_ACCTS), 0) AS rate_030,
+    SUM(b.N_060) / NULLIF(SUM(b.N_ACCTS), 0) AS rate_060,
+    SUM(b.N_090) / NULLIF(SUM(b.N_ACCTS), 0) AS rate_090,
+    SUM(b.N_120) / NULLIF(SUM(b.N_ACCTS), 0) AS rate_120
+  FROM base b
+  JOIN top_seg t
+    ON b.PRODUCTCATEGORY = t.PRODUCTCATEGORY
+  GROUP BY b.ORIGINATIONVINTAGE
+)
+SELECT
+  'SEGMENT_SUMMARY' AS section,
+  PRODUCTCATEGORY,
+  total_accts,
+  n_dq,
+  dq_rate,
+  rate_030,
+  rate_060,
+  rate_090,
+  rate_120,
+  NULL AS ORIGINATIONVINTAGE
+FROM seg_ranked
+WHERE dq_rate_rank = 1
+
+UNION ALL
+
+SELECT
+  'TOP_SEGMENT_TREND_BY_VINTAGE' AS section,
+  (SELECT PRODUCTCATEGORY FROM top_seg) AS PRODUCTCATEGORY,
+  total_accts,
+  NULL AS n_dq,
+  dq_rate,
+  rate_030,
+  rate_060,
+  rate_090,
+  rate_120,
+  ORIGINATIONVINTAGE
+FROM top_seg_trend
+ORDER BY section, ORIGINATIONVINTAGE
+LIMIT 500","This computes delinquency rates by segment (assumed PRODUCTCATEGORY) using N_030/N_060/N_090/N_120 over total accounts (N_ACCTS), then returns (1) the single segment with the highest overall delinquency rate and (2) that segment’s delinquency trend by ORIGINATIONVINTAGE with bucket-level rates to compare to the chart’s buckets. The provided chart context indicates delinquency increases over time and is especially elevated in higher buckets (N_090, N_120), so agreement would be supported if the top segment’s vintage trend shows rising dq_rate and relatively higher rate_090/rate_120 in later vintages. [source:snowflake_exports/marketplace_sample_rows.txt::chunk1] [source:snowflake_exports/delinquency_summary.txt::chunk0]",14.033,,1.0,True,True,True,True,True,0.6666666666666666,False,True,1.0,0.42857142857142855,0.42857142857142855,1.0

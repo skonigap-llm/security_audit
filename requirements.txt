@@ -1,0 +1,13 @@
+snowflake-connector-python[pandas]>=3.12.0
+python-dotenv>=1.0.1
+pandas>=2.2.2
+numpy>=1.26.0
+faiss-cpu>=1.8.0
+sentence-transformers>=3.0.0
+pypdf>=5.0.0
+scikit-learn>=1.5.0
+openai>=1.40.0
+anthropic>=0.34.0
+google-generativeai>=0.8.0
+transformers>=4.44.0
+torch>=2.2.0

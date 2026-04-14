@@ -1,0 +1,2 @@
+delinquency_summary
+D30=0.190000 | D60=0.070000

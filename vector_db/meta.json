@@ -1,0 +1,1082 @@
+[
+  {
+    "chunk_id": "snowflake_exports/analysis_sql_templates.txt::chunk0",
+    "doc_id": "snowflake_exports/analysis_sql_templates.txt",
+    "path": "docs\\snowflake_exports\\analysis_sql_templates.txt",
+    "title": "snowflake_exports/analysis_sql_templates.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "SELECT STATE, AVG(ORIGINATIONRISKSCORE) AS avg_originationriskscore\nFROM US_CONSUMER_CREDIT_TRENDS_DEMOSAMPLE.dataset.CREDITTRENDSSAMPLE_VIEW\nGROUP BY STATE\nORDER BY avg_originationriskscore DESC;\n\nSELECT * FROM US_CONSUMER_CREDIT_TRENDS_DEMOSAMPLE.dataset.CREDITTRENDSSAMPLE_VIEW LIMIT 20;"
+  },
+  {
+    "chunk_id": "snowflake_exports/balance_by_state.txt::chunk0",
+    "doc_id": "snowflake_exports/balance_by_state.txt",
+    "path": "docs\\snowflake_exports\\balance_by_state.txt",
+    "title": "snowflake_exports/balance_by_state.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "balance_by_state\nSTATE=AR | AVG_BALANCE=5099.800000\nSTATE=AZ | AVG_BALANCE=2915.750000\nSTATE=CO | AVG_BALANCE=24.000000\nSTATE=FL | AVG_BALANCE=3413.642857\nSTATE=AL | AVG_BALANCE=7878.022727\nSTATE=DE | AVG_BALANCE=23.000000\nSTATE=CA | AVG_BALANCE=2940.444444"
+  },
+  {
+    "chunk_id": "snowflake_exports/credit_score_trend.txt::chunk0",
+    "doc_id": "snowflake_exports/credit_score_trend.txt",
+    "path": "docs\\snowflake_exports\\credit_score_trend.txt",
+    "title": "snowflake_exports/credit_score_trend.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "credit_score_trend\nORIGINATIONVINTAGE=2015Q3 | TOTAL=1\nORIGINATIONVINTAGE=2016Q1 | TOTAL=2\nORIGINATIONVINTAGE=2016Q2 | TOTAL=1\nORIGINATIONVINTAGE=2016Q3 | TOTAL=1\nORIGINATIONVINTAGE=2016Q4 | TOTAL=3\nORIGINATIONVINTAGE=2017Q1 | TOTAL=2\nORIGINATIONVINTAGE=2017Q2 | TOTAL=1\nORIGINATIONVINTAGE=2017Q3 | TOTAL=2\nORIGINATIONVINTAGE=2017Q4 | TOTAL=4\nORIGINATIONVINTAGE=2018Q1 | TOTAL=13\nORIGINATIONVINTAGE=2018Q2 | TOTAL=8\nORIGINATIONVINTAGE=2019Q3 | TOTAL=2\nORIGINATIONVINTAGE=2019Q4 | TOTAL=1\nORIGINATIONVINTAGE=2020Q1 | TOTAL=4\nORIGINATIONVINTAGE=2020Q2 | TOTAL=1\nORIGINATIONVINTAGE=2020Q3 | TOTAL=4\nORIGINATIONVINTAGE=2020Q4 | TOTAL=40\nORIGINATIONVINTAGE=2021Q1 | TOTAL=10"
+  },
+  {
+    "chunk_id": "snowflake_exports/dataset_rag_summary.txt::chunk0",
+    "doc_id": "snowflake_exports/dataset_rag_summary.txt",
+    "path": "docs\\snowflake_exports\\dataset_rag_summary.txt",
+    "title": "snowflake_exports/dataset_rag_summary.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "Dataset Summary for US_CONSUMER_CREDIT_TRENDS_DEMOSAMPLE.dataset.CREDITTRENDSSAMPLE_VIEW\n\nEstimated row count: 100\nNumber of profiled fields: 36\n\nHow this dataset can be used in a RAG system\n- Use field dictionary entries as schema grounding context.\n- Use time fields to answer trend-based questions.\n- Use segment, geography, or category fields for filtered retrieval.\n- Use score, balance, delinquency, and utilization metrics for grounded financial reasoning.\n- Convert SQL outputs into text chunks for indexing in the vector store.\n\nRecommended retrieval units\n- Dataset summary\n- Field dictionary\n- Query result summaries by time period\n- KPI summaries by segment or geography"
+  },
+  {
+    "chunk_id": "snowflake_exports/dataset_rag_summary.txt::chunk1",
+    "doc_id": "snowflake_exports/dataset_rag_summary.txt",
+    "path": "docs\\snowflake_exports\\dataset_rag_summary.txt",
+    "title": "snowflake_exports/dataset_rag_summary.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "its\n- Dataset summary\n- Field dictionary\n- Query result summaries by time period\n- KPI summaries by segment or geography\nExample questions\n- What trend is visible over time?\n- Which segment has the highest average utilization or delinquency?\n- Which fields should be used for consumer risk analysis?\n- What does each major field in the dataset represent?"
+  },
+  {
+    "chunk_id": "snowflake_exports/delinquency_summary.txt::chunk0",
+    "doc_id": "snowflake_exports/delinquency_summary.txt",
+    "path": "docs\\snowflake_exports\\delinquency_summary.txt",
+    "title": "snowflake_exports/delinquency_summary.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "delinquency_summary\nD30=0.190000 | D60=0.070000"
+  },
+  {
+    "chunk_id": "snowflake_exports/field_dictionary.txt::chunk0",
+    "doc_id": "snowflake_exports/field_dictionary.txt",
+    "path": "docs\\snowflake_exports\\field_dictionary.txt",
+    "title": "snowflake_exports/field_dictionary.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "Snowflake Marketplace Field Dictionary\n\nField: STATE\n- Data type: object\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 7\n- Example values: AL, AL, AL, AL, AL\n- Likely purpose: Geographic field used for regional filtering, grouping, and comparison.\n- Frequent sample values: {\"AL\": 44, \"CA\": 27, \"FL\": 14, \"AZ\": 8, \"AR\": 5, \"CO\": 1, \"DE\": 1}\n\nField: ZIP\n- Data type: object\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 95\n- Example values: 35110, 35017, 35079, 35160, 35177\n- Likely purpose: Geographic field used for regional filtering, grouping, and comparison.\n- Frequent sample values: {\"36867\": 3, \"72767\": 2, \"36114\": 2, \"72908\": 2, \"35160\": 1, \"35017\": 1, \"35110\": 1, \"35411\": 1, \"35409\": 1, \"35477\": 1}"
+  },
+  {
+    "chunk_id": "snowflake_exports/field_dictionary.txt::chunk1",
+    "doc_id": "snowflake_exports/field_dictionary.txt",
+    "path": "docs\\snowflake_exports\\field_dictionary.txt",
+    "title": "snowflake_exports/field_dictionary.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "{\"36867\": 3, \"72767\": 2, \"36114\": 2, \"72908\": 2, \"35160\": 1, \"35017\": 1, \"35110\": 1, \"35411\": 1, \"35409\": 1, \"35477\": 1}\nField: PRODUCTCATEGORY\n- Data type: object\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 7\n- Example values: CFI, CFI, CFI, CFI, CFI\n- Likely purpose: Categorical segmentation field useful for cohort and comparative analysis.\n- Frequent sample values: {\"CFR\": 47, \"CFI\": 37, \"HI\": 5, \"HR\": 4, \"AB2\": 3, \"F1\": 2, \"F2\": 2}\n\nField: ORIGINATIONVINTAGE\n- Data type: object\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 18\n- Example values: 2021Q1, 2020Q4, 2020Q4, 2020Q4, 2020Q4\n- Likely purpose: Age or age-band field useful for demographic segmentation.\n- Frequent sample values: {\"2020Q4\": 40, \"2018Q1\": 13, \"2021Q1\": 10, \"2018Q2\": 8, \"2020Q3\": 4, \"2020Q1\": 4, \"2017Q4\": 4, \"2016Q4\": 3, \"2017Q3\": 2, \"2016Q1\": 2}"
+  },
+  {
+    "chunk_id": "snowflake_exports/field_dictionary.txt::chunk2",
+    "doc_id": "snowflake_exports/field_dictionary.txt",
+    "path": "docs\\snowflake_exports\\field_dictionary.txt",
+    "title": "snowflake_exports/field_dictionary.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": ", \"2018Q1\": 13, \"2021Q1\": 10, \"2018Q2\": 8, \"2020Q3\": 4, \"2020Q1\": 4, \"2017Q4\": 4, \"2016Q4\": 3, \"2017Q3\": 2, \"2016Q1\": 2}\nField: ORIGINATIONRISKSCORE\n- Data type: object\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 9\n- Example values: 580-619, 530-579, 620-659, 580-619, 300-529\n- Likely purpose: Score-based field likely representing creditworthiness, risk, or ranking.\n- Frequent sample values: {\"810-850\": 23, \"580-619\": 18, \"530-579\": 15, \"620-659\": 14, \"780-809\": 9, \"300-529\": 8, \"700-739\": 7, \"740-779\": 4, \"660-699\": 2}"
+  },
+  {
+    "chunk_id": "snowflake_exports/field_dictionary.txt::chunk3",
+    "doc_id": "snowflake_exports/field_dictionary.txt",
+    "path": "docs\\snowflake_exports\\field_dictionary.txt",
+    "title": "snowflake_exports/field_dictionary.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": ": 23, \"580-619\": 18, \"530-579\": 15, \"620-659\": 14, \"780-809\": 9, \"300-529\": 8, \"700-739\": 7, \"740-779\": 4, \"660-699\": 2}\nField: CURRENTRISKSCORE\n- Data type: object\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 9\n- Example values: 580-619, 530-579, 580-619, 580-619, 530-579\n- Likely purpose: Score-based field likely representing creditworthiness, risk, or ranking.\n- Frequent sample values: {\"810-850\": 25, \"580-619\": 18, \"530-579\": 15, \"620-659\": 11, \"780-809\": 9, \"300-529\": 7, \"740-779\": 6, \"700-739\": 5, \"660-699\": 4}\n\nField: TERM\n- Data type: object\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 5\n- Example values: 7-12, 7-12, 7-12, 25-59, 7-12\n- Likely purpose: Descriptive or categorical field useful for filtering, grouping, or contextual explanation.\n- Frequent sample values: {\"MISSING\": 51, \"7-12\": 45, \"25-59\": 2, \"13-24\": 1, \"<=6\": 1}"
+  },
+  {
+    "chunk_id": "snowflake_exports/field_dictionary.txt::chunk4",
+    "doc_id": "snowflake_exports/field_dictionary.txt",
+    "path": "docs\\snowflake_exports\\field_dictionary.txt",
+    "title": "snowflake_exports/field_dictionary.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "ping, or contextual explanation.\n- Frequent sample values: {\"MISSING\": 51, \"7-12\": 45, \"25-59\": 2, \"13-24\": 1, \"<=6\": 1}\nField: CONSUMERAGE\n- Data type: object\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 7\n- Example values: 45-54, 45-54, 35-44, 65-74, <=24\n- Likely purpose: Age or age-band field useful for demographic segmentation.\n- Frequent sample values: {\"45-54\": 22, \"65-74\": 21, \"55-64\": 19, \"35-44\": 14, \"25-34\": 12, \"75+\": 9, \"<=24\": 3}\n\nField: N_ACCTS\n- Data type: int8\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 22\n- Example values: 29, 6, 4, 7, 6\n- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.\n- Numeric profile: min=4.0, max=34.0, mean=9.83, median=7.5, stddev=6.951571292473626"
+  },
+  {
+    "chunk_id": "snowflake_exports/field_dictionary.txt::chunk5",
+    "doc_id": "snowflake_exports/field_dictionary.txt",
+    "path": "docs\\snowflake_exports\\field_dictionary.txt",
+    "title": "snowflake_exports/field_dictionary.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "egations, trends, and comparisons.\n- Numeric profile: min=4.0, max=34.0, mean=9.83, median=7.5, stddev=6.951571292473626\nField: N_CUR\n- Data type: int8\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 20\n- Example values: 26, 4, 2, 4, 3\n- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.\n- Numeric profile: min=2.0, max=32.0, mean=7.13, median=5.0, stddev=6.793721105892298\n\nField: N_030\n- Data type: int8\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 4\n- Example values: 0, 0, 0, 0, 0\n- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.\n- Numeric profile: min=0.0, max=3.0, mean=0.19, median=0.0, stddev=0.580751863770343"
+  },
+  {
+    "chunk_id": "snowflake_exports/field_dictionary.txt::chunk6",
+    "doc_id": "snowflake_exports/field_dictionary.txt",
+    "path": "docs\\snowflake_exports\\field_dictionary.txt",
+    "title": "snowflake_exports/field_dictionary.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "regations, trends, and comparisons.\n- Numeric profile: min=0.0, max=3.0, mean=0.19, median=0.0, stddev=0.580751863770343\nField: N_060\n- Data type: int8\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 2\n- Example values: 0, 0, 0, 0, 1\n- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.\n- Numeric profile: min=0.0, max=1.0, mean=0.07, median=0.0, stddev=0.25643239997624273\n\nField: N_090\n- Data type: int8\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 2\n- Example values: 0, 0, 0, 0, 0\n- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.\n- Numeric profile: min=0.0, max=2.0, mean=0.04, median=0.0, stddev=0.2814105882725793"
+  },
+  {
+    "chunk_id": "snowflake_exports/field_dictionary.txt::chunk7",
+    "doc_id": "snowflake_exports/field_dictionary.txt",
+    "path": "docs\\snowflake_exports\\field_dictionary.txt",
+    "title": "snowflake_exports/field_dictionary.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "egations, trends, and comparisons.\n- Numeric profile: min=0.0, max=2.0, mean=0.04, median=0.0, stddev=0.2814105882725793\nField: N_120\n- Data type: int8\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 4\n- Example values: 0, 0, 0, 0, 0\n- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.\n- Numeric profile: min=0.0, max=3.0, mean=0.12, median=0.0, stddev=0.49807711057707527\n\nField: N_FCS\n- Data type: int8\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 1\n- Example values: 0, 0, 0, 0, 0\n- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.\n- Numeric profile: min=0.0, max=0.0, mean=0.0, median=0.0, stddev=0.0"
+  },
+  {
+    "chunk_id": "snowflake_exports/field_dictionary.txt::chunk8",
+    "doc_id": "snowflake_exports/field_dictionary.txt",
+    "path": "docs\\snowflake_exports\\field_dictionary.txt",
+    "title": "snowflake_exports/field_dictionary.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "useful for aggregations, trends, and comparisons.\n- Numeric profile: min=0.0, max=0.0, mean=0.0, median=0.0, stddev=0.0\nField: N_SVR\n- Data type: int8\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 1\n- Example values: 0, 0, 0, 0, 0\n- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.\n- Numeric profile: min=0.0, max=0.0, mean=0.0, median=0.0, stddev=0.0\n\nField: N_CLOSED_POSITIVE\n- Data type: int8\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 7\n- Example values: 3, 2, 2, 3, 2\n- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.\n- Numeric profile: min=0.0, max=6.0, mean=2.27, median=2.0, stddev=1.0527021507443683"
+  },
+  {
+    "chunk_id": "snowflake_exports/field_dictionary.txt::chunk9",
+    "doc_id": "snowflake_exports/field_dictionary.txt",
+    "path": "docs\\snowflake_exports\\field_dictionary.txt",
+    "title": "snowflake_exports/field_dictionary.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "egations, trends, and comparisons.\n- Numeric profile: min=0.0, max=6.0, mean=2.27, median=2.0, stddev=1.0527021507443683\nField: N_BKR\n- Data type: int8\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 1\n- Example values: 0, 0, 0, 0, 0\n- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.\n- Numeric profile: min=0.0, max=0.0, mean=0.0, median=0.0, stddev=0.0\n\nField: N_MISC\n- Data type: int8\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 3\n- Example values: 0, 0, 0, 0, 0\n- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.\n- Numeric profile: min=-1.0, max=1.0, mean=0.0, median=0.0, stddev=0.1421338109037403"
+  },
+  {
+    "chunk_id": "snowflake_exports/field_dictionary.txt::chunk10",
+    "doc_id": "snowflake_exports/field_dictionary.txt",
+    "path": "docs\\snowflake_exports\\field_dictionary.txt",
+    "title": "snowflake_exports/field_dictionary.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "egations, trends, and comparisons.\n- Numeric profile: min=-1.0, max=1.0, mean=0.0, median=0.0, stddev=0.1421338109037403\nField: TOTAL_BALANCE\n- Data type: int32\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 84\n- Example values: 26934, 4111, 1955, 27372, 1542\n- Likely purpose: Financial amount field representing outstanding balance, debt, or exposure.\n- Numeric profile: min=0.0, max=34102.0, mean=5226.88, median=2608.0, stddev=6870.2142987469515\n\nField: BAL_CUR\n- Data type: int16\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 83\n- Example values: 23973, 2806, 1100, 16672, 1142\n- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.\n- Numeric profile: min=0.0, max=31639.0, mean=3979.31, median=2090.0, stddev=6101.227221633366"
+  },
+  {
+    "chunk_id": "snowflake_exports/field_dictionary.txt::chunk11",
+    "doc_id": "snowflake_exports/field_dictionary.txt",
+    "path": "docs\\snowflake_exports\\field_dictionary.txt",
+    "title": "snowflake_exports/field_dictionary.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "trends, and comparisons.\n- Numeric profile: min=0.0, max=31639.0, mean=3979.31, median=2090.0, stddev=6101.227221633366\nField: BAL_030\n- Data type: int16\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 11\n- Example values: 0, 0, 0, 0, 0\n- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.\n- Numeric profile: min=0.0, max=3314.0, mean=140.06, median=0.0, stddev=483.16970730852535\n\nField: BAL_060\n- Data type: int16\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 7\n- Example values: 0, 0, 0, 0, 0\n- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.\n- Numeric profile: min=0.0, max=1222.0, mean=47.68, median=0.0, stddev=202.52476491540585"
+  },
+  {
+    "chunk_id": "snowflake_exports/field_dictionary.txt::chunk12",
+    "doc_id": "snowflake_exports/field_dictionary.txt",
+    "path": "docs\\snowflake_exports\\field_dictionary.txt",
+    "title": "snowflake_exports/field_dictionary.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "ions, trends, and comparisons.\n- Numeric profile: min=0.0, max=1222.0, mean=47.68, median=0.0, stddev=202.52476491540585\nField: BAL_090\n- Data type: int16\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 3\n- Example values: 0, 0, 0, 0, 0\n- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.\n- Numeric profile: min=0.0, max=1712.0, mean=31.26, median=0.0, stddev=220.9397111421936\n\nField: BAL_120\n- Data type: int16\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 7\n- Example values: 0, 0, 0, 0, 0\n- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.\n- Numeric profile: min=0.0, max=2357.0, mean=90.65, median=0.0, stddev=403.05661368892567"
+  },
+  {
+    "chunk_id": "snowflake_exports/field_dictionary.txt::chunk13",
+    "doc_id": "snowflake_exports/field_dictionary.txt",
+    "path": "docs\\snowflake_exports\\field_dictionary.txt",
+    "title": "snowflake_exports/field_dictionary.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "ions, trends, and comparisons.\n- Numeric profile: min=0.0, max=2357.0, mean=90.65, median=0.0, stddev=403.05661368892567\nField: BAL_FCS\n- Data type: int8\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 1\n- Example values: 0, 0, 0, 0, 0\n- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.\n- Numeric profile: min=0.0, max=0.0, mean=0.0, median=0.0, stddev=0.0\n\nField: BAL_SVR\n- Data type: int8\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 1\n- Example values: 0, 0, 0, 0, 0\n- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.\n- Numeric profile: min=0.0, max=0.0, mean=0.0, median=0.0, stddev=0.0"
+  },
+  {
+    "chunk_id": "snowflake_exports/field_dictionary.txt::chunk14",
+    "doc_id": "snowflake_exports/field_dictionary.txt",
+    "path": "docs\\snowflake_exports\\field_dictionary.txt",
+    "title": "snowflake_exports/field_dictionary.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "useful for aggregations, trends, and comparisons.\n- Numeric profile: min=0.0, max=0.0, mean=0.0, median=0.0, stddev=0.0\nField: BAL_CLOSED_POSITIVE\n- Data type: int16\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 50\n- Example values: 2961, 1305, 855, 10700, 400\n- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.\n- Numeric profile: min=0.0, max=10700.0, mean=957.92, median=0.0, stddev=1525.4073784740358\n\nField: BAL_BKR\n- Data type: int8\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 1\n- Example values: 0, 0, 0, 0, 0\n- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.\n- Numeric profile: min=0.0, max=0.0, mean=0.0, median=0.0, stddev=0.0"
+  },
+  {
+    "chunk_id": "snowflake_exports/field_dictionary.txt::chunk15",
+    "doc_id": "snowflake_exports/field_dictionary.txt",
+    "path": "docs\\snowflake_exports\\field_dictionary.txt",
+    "title": "snowflake_exports/field_dictionary.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "useful for aggregations, trends, and comparisons.\n- Numeric profile: min=0.0, max=0.0, mean=0.0, median=0.0, stddev=0.0\nField: BAL_MISC\n- Data type: int8\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 1\n- Example values: 0, 0, 0, 0, 0\n- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.\n- Numeric profile: min=0.0, max=0.0, mean=0.0, median=0.0, stddev=0.0\n\nField: PMT\n- Data type: int16\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 77\n- Example values: 2765, 427, 178, 787, 247\n- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.\n- Numeric profile: min=0.0, max=3562.0, mean=431.03, median=216.0, stddev=607.2904960277713"
+  },
+  {
+    "chunk_id": "snowflake_exports/field_dictionary.txt::chunk16",
+    "doc_id": "snowflake_exports/field_dictionary.txt",
+    "path": "docs\\snowflake_exports\\field_dictionary.txt",
+    "title": "snowflake_exports/field_dictionary.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "ns, trends, and comparisons.\n- Numeric profile: min=0.0, max=3562.0, mean=431.03, median=216.0, stddev=607.2904960277713\nField: HIGHCREDIT\n- Data type: int32\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 97\n- Example values: 22003, 4096, 1320, 16657, 1862\n- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.\n- Numeric profile: min=572.0, max=180337.0, mean=22899.14, median=8500.0, stddev=33569.21778004427\n\nField: N_POS_BAL\n- Data type: int8\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 19\n- Example values: 26, 4, 2, 4, 3\n- Likely purpose: Numeric analytical field useful for aggregations, trends, and comparisons.\n- Numeric profile: min=0.0, max=32.0, mean=4.31, median=3.0, stddev=5.35920806753303"
+  },
+  {
+    "chunk_id": "snowflake_exports/field_dictionary.txt::chunk17",
+    "doc_id": "snowflake_exports/field_dictionary.txt",
+    "path": "docs\\snowflake_exports\\field_dictionary.txt",
+    "title": "snowflake_exports/field_dictionary.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "regations, trends, and comparisons.\n- Numeric profile: min=0.0, max=32.0, mean=4.31, median=3.0, stddev=5.35920806753303\nField: META_REVISION\n- Data type: object\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 1\n- Example values: SAMPLE_REVISION, SAMPLE_REVISION, SAMPLE_REVISION, SAMPLE_REVISION, SAMPLE_REVISION\n- Likely purpose: Descriptive or categorical field useful for filtering, grouping, or contextual explanation.\n- Frequent sample values: {\"SAMPLE_REVISION\": 100}\n\nField: META_FILENAME\n- Data type: object\n- Null % in sampled rows: 0.0\n- Distinct values in sample: 1\n- Example values: sample.csv, sample.csv, sample.csv, sample.csv, sample.csv\n- Likely purpose: Descriptive or categorical field useful for filtering, grouping, or contextual explanation.\n- Frequent sample values: {\"sample.csv\": 100}"
+  },
+  {
+    "chunk_id": "snowflake_exports/field_dictionary.txt::chunk18",
+    "doc_id": "snowflake_exports/field_dictionary.txt",
+    "path": "docs\\snowflake_exports\\field_dictionary.txt",
+    "title": "snowflake_exports/field_dictionary.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "tegorical field useful for filtering, grouping, or contextual explanation.\n- Frequent sample values: {\"sample.csv\": 100}\nField: META_FILE_ROW_NUMBER\n- Data type: float64\n- Null % in sampled rows: 100.0\n- Distinct values in sample: 0\n- Example values: \n- Likely purpose: Count or aggregate field used to measure volume or magnitude.\n- Numeric profile: min=None, max=None, mean=None, median=None, stddev=None"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_column_summaries.txt::chunk0",
+    "doc_id": "snowflake_exports/marketplace_column_summaries.txt",
+    "path": "docs\\snowflake_exports\\marketplace_column_summaries.txt",
+    "title": "snowflake_exports/marketplace_column_summaries.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "Column summaries for: US_CONSUMER_CREDIT_TRENDS_DEMOSAMPLE.dataset.CREDITTRENDSSAMPLE_VIEW\n\nColumn: STATE\n- dtype: object\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 7\n- sample_values: ['AL', 'AL', 'AL', 'AL', 'AL']\n\nColumn: ZIP\n- dtype: object\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 95\n- sample_values: ['35110', '35017', '35079', '35160', '35177']\n\nColumn: PRODUCTCATEGORY\n- dtype: object\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 7\n- sample_values: ['CFI', 'CFI', 'CFI', 'CFI', 'CFI']\n\nColumn: ORIGINATIONVINTAGE\n- dtype: object\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 18\n- sample_values: ['2021Q1', '2020Q4', '2020Q4', '2020Q4', '2020Q4']"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_column_summaries.txt::chunk1",
+    "doc_id": "snowflake_exports/marketplace_column_summaries.txt",
+    "path": "docs\\snowflake_exports\\marketplace_column_summaries.txt",
+    "title": "snowflake_exports/marketplace_column_summaries.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "null_count: 100\n- null_count: 0\n- distinct_count: 18\n- sample_values: ['2021Q1', '2020Q4', '2020Q4', '2020Q4', '2020Q4']\nColumn: ORIGINATIONRISKSCORE\n- dtype: object\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 9\n- sample_values: ['580-619', '530-579', '620-659', '580-619', '300-529']\n\nColumn: CURRENTRISKSCORE\n- dtype: object\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 9\n- sample_values: ['580-619', '530-579', '580-619', '580-619', '530-579']\n\nColumn: TERM\n- dtype: object\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 5\n- sample_values: ['7-12', '7-12', '7-12', '25-59', '7-12']\n\nColumn: CONSUMERAGE\n- dtype: object\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 7\n- sample_values: ['45-54', '45-54', '35-44', '65-74', '<=24']"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_column_summaries.txt::chunk2",
+    "doc_id": "snowflake_exports/marketplace_column_summaries.txt",
+    "path": "docs\\snowflake_exports\\marketplace_column_summaries.txt",
+    "title": "snowflake_exports/marketplace_column_summaries.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "- non_null_count: 100\n- null_count: 0\n- distinct_count: 7\n- sample_values: ['45-54', '45-54', '35-44', '65-74', '<=24']\nColumn: N_ACCTS\n- dtype: int8\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 22\n- sample_values: ['29', '6', '4', '7', '6']\n- min: 4\n- max: 34\n- mean: 9.83\n\nColumn: N_CUR\n- dtype: int8\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 20\n- sample_values: ['26', '4', '2', '4', '3']\n- min: 2\n- max: 32\n- mean: 7.13\n\nColumn: N_030\n- dtype: int8\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 4\n- sample_values: ['0', '0', '0', '0', '0']\n- min: 0\n- max: 3\n- mean: 0.19\n\nColumn: N_060\n- dtype: int8\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 2\n- sample_values: ['0', '0', '0', '0', '1']\n- min: 0\n- max: 1\n- mean: 0.07"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_column_summaries.txt::chunk3",
+    "doc_id": "snowflake_exports/marketplace_column_summaries.txt",
+    "path": "docs\\snowflake_exports\\marketplace_column_summaries.txt",
+    "title": "snowflake_exports/marketplace_column_summaries.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "count: 100\n- null_count: 0\n- distinct_count: 2\n- sample_values: ['0', '0', '0', '0', '1']\n- min: 0\n- max: 1\n- mean: 0.07\nColumn: N_090\n- dtype: int8\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 2\n- sample_values: ['0', '0', '0', '0', '0']\n- min: 0\n- max: 2\n- mean: 0.04\n\nColumn: N_120\n- dtype: int8\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 4\n- sample_values: ['0', '0', '0', '0', '0']\n- min: 0\n- max: 3\n- mean: 0.12\n\nColumn: N_FCS\n- dtype: int8\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 1\n- sample_values: ['0', '0', '0', '0', '0']\n- min: 0\n- max: 0\n- mean: 0.0\n\nColumn: N_SVR\n- dtype: int8\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 1\n- sample_values: ['0', '0', '0', '0', '0']\n- min: 0\n- max: 0\n- mean: 0.0"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_column_summaries.txt::chunk4",
+    "doc_id": "snowflake_exports/marketplace_column_summaries.txt",
+    "path": "docs\\snowflake_exports\\marketplace_column_summaries.txt",
+    "title": "snowflake_exports/marketplace_column_summaries.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "_count: 100\n- null_count: 0\n- distinct_count: 1\n- sample_values: ['0', '0', '0', '0', '0']\n- min: 0\n- max: 0\n- mean: 0.0\nColumn: N_CLOSED_POSITIVE\n- dtype: int8\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 7\n- sample_values: ['3', '2', '2', '3', '2']\n- min: 0\n- max: 6\n- mean: 2.27\n\nColumn: N_BKR\n- dtype: int8\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 1\n- sample_values: ['0', '0', '0', '0', '0']\n- min: 0\n- max: 0\n- mean: 0.0\n\nColumn: N_MISC\n- dtype: int8\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 3\n- sample_values: ['0', '0', '0', '0', '0']\n- min: -1\n- max: 1\n- mean: 0.0\n\nColumn: TOTAL_BALANCE\n- dtype: int32\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 84\n- sample_values: ['26934', '4111', '1955', '27372', '1542']\n- min: 0\n- max: 34102\n- mean: 5226.88"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_column_summaries.txt::chunk5",
+    "doc_id": "snowflake_exports/marketplace_column_summaries.txt",
+    "path": "docs\\snowflake_exports\\marketplace_column_summaries.txt",
+    "title": "snowflake_exports/marketplace_column_summaries.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "0\n- distinct_count: 84\n- sample_values: ['26934', '4111', '1955', '27372', '1542']\n- min: 0\n- max: 34102\n- mean: 5226.88\nColumn: BAL_CUR\n- dtype: int16\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 83\n- sample_values: ['23973', '2806', '1100', '16672', '1142']\n- min: 0\n- max: 31639\n- mean: 3979.31\n\nColumn: BAL_030\n- dtype: int16\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 11\n- sample_values: ['0', '0', '0', '0', '0']\n- min: 0\n- max: 3314\n- mean: 140.06\n\nColumn: BAL_060\n- dtype: int16\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 7\n- sample_values: ['0', '0', '0', '0', '0']\n- min: 0\n- max: 1222\n- mean: 47.68\n\nColumn: BAL_090\n- dtype: int16\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 3\n- sample_values: ['0', '0', '0', '0', '0']\n- min: 0\n- max: 1712\n- mean: 31.26"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_column_summaries.txt::chunk6",
+    "doc_id": "snowflake_exports/marketplace_column_summaries.txt",
+    "path": "docs\\snowflake_exports\\marketplace_column_summaries.txt",
+    "title": "snowflake_exports/marketplace_column_summaries.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "t: 100\n- null_count: 0\n- distinct_count: 3\n- sample_values: ['0', '0', '0', '0', '0']\n- min: 0\n- max: 1712\n- mean: 31.26\nColumn: BAL_120\n- dtype: int16\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 7\n- sample_values: ['0', '0', '0', '0', '0']\n- min: 0\n- max: 2357\n- mean: 90.65\n\nColumn: BAL_FCS\n- dtype: int8\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 1\n- sample_values: ['0', '0', '0', '0', '0']\n- min: 0\n- max: 0\n- mean: 0.0\n\nColumn: BAL_SVR\n- dtype: int8\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 1\n- sample_values: ['0', '0', '0', '0', '0']\n- min: 0\n- max: 0\n- mean: 0.0\n\nColumn: BAL_CLOSED_POSITIVE\n- dtype: int16\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 50\n- sample_values: ['2961', '1305', '855', '10700', '400']\n- min: 0\n- max: 10700\n- mean: 957.92"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_column_summaries.txt::chunk7",
+    "doc_id": "snowflake_exports/marketplace_column_summaries.txt",
+    "path": "docs\\snowflake_exports\\marketplace_column_summaries.txt",
+    "title": "snowflake_exports/marketplace_column_summaries.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "nt: 0\n- distinct_count: 50\n- sample_values: ['2961', '1305', '855', '10700', '400']\n- min: 0\n- max: 10700\n- mean: 957.92\nColumn: BAL_BKR\n- dtype: int8\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 1\n- sample_values: ['0', '0', '0', '0', '0']\n- min: 0\n- max: 0\n- mean: 0.0\n\nColumn: BAL_MISC\n- dtype: int8\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 1\n- sample_values: ['0', '0', '0', '0', '0']\n- min: 0\n- max: 0\n- mean: 0.0\n\nColumn: PMT\n- dtype: int16\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 77\n- sample_values: ['2765', '427', '178', '787', '247']\n- min: 0\n- max: 3562\n- mean: 431.03\n\nColumn: HIGHCREDIT\n- dtype: int32\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 97\n- sample_values: ['22003', '4096', '1320', '16657', '1862']\n- min: 572\n- max: 180337\n- mean: 22899.14"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_column_summaries.txt::chunk8",
+    "doc_id": "snowflake_exports/marketplace_column_summaries.txt",
+    "path": "docs\\snowflake_exports\\marketplace_column_summaries.txt",
+    "title": "snowflake_exports/marketplace_column_summaries.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "distinct_count: 97\n- sample_values: ['22003', '4096', '1320', '16657', '1862']\n- min: 572\n- max: 180337\n- mean: 22899.14\nColumn: N_POS_BAL\n- dtype: int8\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 19\n- sample_values: ['26', '4', '2', '4', '3']\n- min: 0\n- max: 32\n- mean: 4.31\n\nColumn: META_REVISION\n- dtype: object\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 1\n- sample_values: ['SAMPLE_REVISION', 'SAMPLE_REVISION', 'SAMPLE_REVISION', 'SAMPLE_REVISION', 'SAMPLE_REVISION']\n\nColumn: META_FILENAME\n- dtype: object\n- non_null_count: 100\n- null_count: 0\n- distinct_count: 1\n- sample_values: ['sample.csv', 'sample.csv', 'sample.csv', 'sample.csv', 'sample.csv']\n\nColumn: META_FILE_ROW_NUMBER\n- dtype: float64\n- non_null_count: 0\n- null_count: 100\n- distinct_count: 0\n- sample_values: []"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk0",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "Source object: US_CONSUMER_CREDIT_TRENDS_DEMOSAMPLE.dataset.CREDITTRENDSSAMPLE_VIEW\nSample row count: 100"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk1",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "Source object: US_CONSUMER_CREDIT_TRENDS_DEMOSAMPLE.dataset.CREDITTRENDSSAMPLE_VIEW\nSample row count: 100\nSTATE=AL | ZIP=35110 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2021Q1 | ORIGINATIONRISKSCORE=580-619 | CURRENTRISKSCORE=580-619 | TERM=7-12 | CONSUMERAGE=45-54 | N_ACCTS=29 | N_CUR=26 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=3 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=26934 | BAL_CUR=23973 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=2961 | BAL_BKR=0 | BAL_MISC=0 | PMT=2765 | HIGHCREDIT=22003 | N_POS_BAL=26 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=35017 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=530-579 | CURRENTRISKSCORE=530-579 | TERM=7-12 | CONSUMERAGE=45-54 | N_ACCTS=6 | N_CUR=4 | N_030=0 | N_060=0 | N_090=0 | N_12"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk2",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "79 | CURRENTRISKSCORE=530-579 | TERM=7-12 | CONSUMERAGE=45-54 | N_ACCTS=6 | N_CUR=4 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=4111 | BAL_CUR=2806 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=1305 | BAL_BKR=0 | BAL_MISC=0 | PMT=427 | HIGHCREDIT=4096 | N_POS_BAL=4 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=35079 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=620-659 | CURRENTRISKSCORE=580-619 | TERM=7-12 | CONSUMERAGE=35-44 | N_ACCTS=4 | N_CUR=2 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=1955 | BAL_CUR=1100 | B"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk3",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=1955 | BAL_CUR=1100 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=855 | BAL_BKR=0 | BAL_MISC=0 | PMT=178 | HIGHCREDIT=1320 | N_POS_BAL=2 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=35160 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=580-619 | CURRENTRISKSCORE=580-619 | TERM=25-59 | CONSUMERAGE=65-74 | N_ACCTS=7 | N_CUR=4 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=3 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=27372 | BAL_CUR=16672 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=10700 | BAL_B"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk4",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "AL_CUR=16672 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=10700 | BAL_BKR=0 | BAL_MISC=0 | PMT=787 | HIGHCREDIT=16657 | N_POS_BAL=4 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=35177 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=300-529 | CURRENTRISKSCORE=530-579 | TERM=7-12 | CONSUMERAGE=<=24 | N_ACCTS=6 | N_CUR=3 | N_030=0 | N_060=1 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=1542 | BAL_CUR=1142 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=400 | BAL_BKR=0 | BAL_MISC=0 | PMT=247 | HIGHCREDIT=1862 | N_POS_BAL=3 | META_REVISION=SAMPLE_REVISION | META_FILENAME"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk5",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "E=400 | BAL_BKR=0 | BAL_MISC=0 | PMT=247 | HIGHCREDIT=1862 | N_POS_BAL=3 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=35180 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=530-579 | CURRENTRISKSCORE=530-579 | TERM=13-24 | CONSUMERAGE=55-64 | N_ACCTS=14 | N_CUR=9 | N_030=2 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=3 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=19613 | BAL_CUR=11819 | BAL_030=3314 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=4480 | BAL_BKR=0 | BAL_MISC=0 | PMT=1361 | HIGHCREDIT=15544 | N_POS_BAL=11 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=35210 | PRODUCTCATEGORY=CFI | ORIGINATIONV"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk6",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=35210 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=580-619 | CURRENTRISKSCORE=620-659 | TERM=7-12 | CONSUMERAGE=65-74 | N_ACCTS=7 | N_CUR=5 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=3688 | BAL_CUR=2594 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=1094 | BAL_BKR=0 | BAL_MISC=0 | PMT=453 | HIGHCREDIT=3999 | N_POS_BAL=5 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=35411 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=580-619 | CURRENTRISKSCORE=580-619 | TERM=7-12 | CONSUMERAGE=25-34 |"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk7",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "| ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=580-619 | CURRENTRISKSCORE=580-619 | TERM=7-12 | CONSUMERAGE=25-34 | N_ACCTS=9 | N_CUR=6 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=3 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=5737 | BAL_CUR=3447 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=2290 | BAL_BKR=0 | BAL_MISC=0 | PMT=615 | HIGHCREDIT=4752 | N_POS_BAL=6 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=35409 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=300-529 | CURRENTRISKSCORE=530-579 | TERM=<=6 | CONSUMERAGE=25-34 | N_ACCTS=5 | N_CUR=2 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=3 | N_B"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk8",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "RAGE=25-34 | N_ACCTS=5 | N_CUR=2 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=3 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=1163 | BAL_CUR=424 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=739 | BAL_BKR=0 | BAL_MISC=0 | PMT=131 | HIGHCREDIT=572 | N_POS_BAL=2 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=35477 | PRODUCTCATEGORY=HI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=620-659 | CURRENTRISKSCORE=620-659 | TERM=7-12 | CONSUMERAGE=65-74 | N_ACCTS=4 | N_CUR=2 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=2468 | BAL_CUR=1470 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS="
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk9",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "VE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=2468 | BAL_CUR=1470 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=998 | BAL_BKR=0 | BAL_MISC=0 | PMT=210 | HIGHCREDIT=1615 | N_POS_BAL=2 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=35607 | PRODUCTCATEGORY=HI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=530-579 | CURRENTRISKSCORE=300-529 | TERM=7-12 | CONSUMERAGE=35-44 | N_ACCTS=6 | N_CUR=4 | N_030=0 | N_060=0 | N_090=2 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=0 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=3535 | BAL_CUR=1823 | BAL_030=0 | BAL_060=0 | BAL_090=1712 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=588 | HIGHCREDIT=4312 | N_POS_BAL=6"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk10",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=588 | HIGHCREDIT=4312 | N_POS_BAL=6\n20=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=588 | HIGHCREDIT=4312 | N_POS_BAL=6 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=35606 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=580-619 | CURRENTRISKSCORE=530-579 | TERM=7-12 | CONSUMERAGE=55-64 | N_ACCTS=12 | N_CUR=6 | N_030=1 | N_060=1 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=4 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=8469 | BAL_CUR=3689 | BAL_030=976 | BAL_060=700 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=3104 | BAL_BKR=0 | BAL_MISC=0 | PMT=797 | HIGHCREDIT=6438 | N_POS_BAL=8 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP="
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk11",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "6438 | N_POS_BAL=8 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=35615 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q3 | ORIGINATIONRISKSCORE=580-619 | CURRENTRISKSCORE=580-619 | TERM=7-12 | CONSUMERAGE=45-54 | N_ACCTS=6 | N_CUR=3 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=3 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=1859 | BAL_CUR=755 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=1104 | BAL_BKR=0 | BAL_MISC=0 | PMT=281 | HIGHCREDIT=1951 | N_POS_BAL=3 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=35613 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=530-579 | CURRENTRISKSCORE=5"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk12",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "ATE=AL | ZIP=35613 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=530-579 | CURRENTRISKSCORE=530-579 | TERM=7-12 | CONSUMERAGE=55-64 | N_ACCTS=5 | N_CUR=2 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=3 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=1833 | BAL_CUR=368 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=1465 | BAL_BKR=0 | BAL_MISC=0 | PMT=102 | HIGHCREDIT=616 | N_POS_BAL=2 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=35638 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=530-579 | CURRENTRISKSCORE=580-619 | TERM=7-12 | CONSUMERAGE=45-54 | N_ACCTS=15 | N_CUR=11 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_F"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk13",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "TRISKSCORE=580-619 | TERM=7-12 | CONSUMERAGE=45-54 | N_ACCTS=15 | N_CUR=11 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=4 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=9602 | BAL_CUR=6565 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=3037 | BAL_BKR=0 | BAL_MISC=0 | PMT=1020 | HIGHCREDIT=8434 | N_POS_BAL=11 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=35652 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=580-619 | CURRENTRISKSCORE=580-619 | TERM=7-12 | CONSUMERAGE=45-54 | N_ACCTS=12 | N_CUR=7 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=5 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=8321 | BAL_CUR=4038 | BAL_030"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk14",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=5 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=8321 | BAL_CUR=4038 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=4283 | BAL_BKR=0 | BAL_MISC=0 | PMT=681 | HIGHCREDIT=5631 | N_POS_BAL=7 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=35808 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=580-619 | CURRENTRISKSCORE=580-619 | TERM=7-12 | CONSUMERAGE=45-54 | N_ACCTS=10 | N_CUR=6 | N_030=1 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=3 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=5665 | BAL_CUR=2574 | BAL_030=1034 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=2057 | BAL_BKR=0"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk15",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "R=2574 | BAL_030=1034 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=2057 | BAL_BKR=0\n=2574 | BAL_030=1034 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=2057 | BAL_BKR=0 | BAL_MISC=0 | PMT=632 | HIGHCREDIT=5108 | N_POS_BAL=7 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=35815 | PRODUCTCATEGORY=HI | ORIGINATIONVINTAGE=2021Q1 | ORIGINATIONRISKSCORE=620-659 | CURRENTRISKSCORE=620-659 | TERM=7-12 | CONSUMERAGE=65-74 | N_ACCTS=14 | N_CUR=12 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=14169 | BAL_CUR=11913 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=2256 | BAL_BKR=0 | BAL_MISC=0 | PMT=1374 | HIGHCREDIT=11652 | N_POS_BAL=12 | META_REVISION=SAMPLE_REVISION | META_FILENA"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk16",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "2256 | BAL_BKR=0 | BAL_MISC=0 | PMT=1374 | HIGHCREDIT=11652 | N_POS_BAL=12 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=35818 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=530-579 | CURRENTRISKSCORE=530-579 | TERM=7-12 | CONSUMERAGE=45-54 | N_ACCTS=9 | N_CUR=5 | N_030=0 | N_060=0 | N_090=0 | N_120=1 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=3 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=5353 | BAL_CUR=2667 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=981 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=1705 | BAL_BKR=0 | BAL_MISC=0 | PMT=579 | HIGHCREDIT=4157 | N_POS_BAL=6 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36012 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk17",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "ON | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36012 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=530-579 | CURRENTRISKSCORE=530-579 | TERM=7-12 | CONSUMERAGE=45-54 | N_ACCTS=4 | N_CUR=2 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=2816 | BAL_CUR=965 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=1851 | BAL_BKR=0 | BAL_MISC=0 | PMT=173 | HIGHCREDIT=1349 | N_POS_BAL=2 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36048 | PRODUCTCATEGORY=HI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=580-619 | CURRENTRISKSCORE=580-619 | TERM=7-12 | CONSUMERAGE=<=24 | N_ACCTS=5"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk18",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "ATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=580-619 | CURRENTRISKSCORE=580-619 | TERM=7-12 | CONSUMERAGE=<=24 | N_ACCTS=5 | N_CUR=3 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=22882 | BAL_CUR=21889 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=2993 | BAL_BKR=0 | BAL_MISC=0 | PMT=2296 | HIGHCREDIT=22628 | N_POS_BAL=3 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36102 | PRODUCTCATEGORY=HR | ORIGINATIONVINTAGE=2021Q1 | ORIGINATIONRISKSCORE=530-579 | CURRENTRISKSCORE=530-579 | TERM=7-12 | CONSUMERAGE=25-34 | N_ACCTS=4 | N_CUR=2 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk19",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "=25-34 | N_ACCTS=4 | N_CUR=2 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0\n25-34 | N_ACCTS=4 | N_CUR=2 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=2932 | BAL_CUR=1807 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=1125 | BAL_BKR=0 | BAL_MISC=0 | PMT=220 | HIGHCREDIT=1710 | N_POS_BAL=2 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36114 | PRODUCTCATEGORY=HI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=530-579 | CURRENTRISKSCORE=300-529 | TERM=7-12 | CONSUMERAGE=55-64 | N_ACCTS=9 | N_CUR=4 | N_030=0 | N_060=0 | N_090=2 | N_120=3 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=0 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=6406 | BAL_CUR=2763 | BAL_030=0 | BAL_060=0 | BAL_090=1414 | BAL_120=2229 | BAL_"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk20",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "=0 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=6406 | BAL_CUR=2763 | BAL_030=0 | BAL_060=0 | BAL_090=1414 | BAL_120=2229 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=834 | HIGHCREDIT=6253 | N_POS_BAL=9 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36114 | PRODUCTCATEGORY=HR | ORIGINATIONVINTAGE=2021Q1 | ORIGINATIONRISKSCORE=300-529 | CURRENTRISKSCORE=300-529 | TERM=7-12 | CONSUMERAGE=25-34 | N_ACCTS=7 | N_CUR=4 | N_030=3 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=0 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=4415 | BAL_CUR=2501 | BAL_030=1914 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=546 | HIGHCREDIT=4012 | N_POS_BAL="
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk21",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=546 | HIGHCREDIT=4012 | N_POS_BAL=7 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36117 | PRODUCTCATEGORY=HR | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=300-529 | CURRENTRISKSCORE=300-529 | TERM=7-12 | CONSUMERAGE=<=24 | N_ACCTS=8 | N_CUR=3 | N_030=2 | N_060=1 | N_090=0 | N_120=2 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=0 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=4910 | BAL_CUR=2024 | BAL_030=1676 | BAL_060=334 | BAL_090=0 | BAL_120=876 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=854 | HIGHCREDIT=5771 | N_POS_BAL=8 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=3"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk22",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "771 | N_POS_BAL=8 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36113 | PRODUCTCATEGORY=HR | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=580-619 | CURRENTRISKSCORE=580-619 | TERM=7-12 | CONSUMERAGE=55-64 | N_ACCTS=28 | N_CUR=22 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=6 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=17710 | BAL_CUR=15054 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=2656 | BAL_BKR=0 | BAL_MISC=0 | PMT=2252 | HIGHCREDIT=19223 | N_POS_BAL=22 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36306 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=300-529 | CURRENTRISKS"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk23",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "nan\nSTATE=AL | ZIP=36306 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=300-529 | CURRENTRISKSCORE=530-579 | TERM=7-12 | CONSUMERAGE=45-54 | N_ACCTS=8 | N_CUR=6 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=3676 | BAL_CUR=3008 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=668 | BAL_BKR=0 | BAL_MISC=0 | PMT=585 | HIGHCREDIT=4014 | N_POS_BAL=6 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36304 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=530-579 | CURRENTRISKSCORE=530-579 | TERM=7-12 | CONSUMERAGE=35-44 | N_ACCTS=14 | N_CUR=9 | N_030=0 | N_060=1 | N_090=0 | N_120=0"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk24",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "CURRENTRISKSCORE=530-579 | TERM=7-12 | CONSUMERAGE=35-44 | N_ACCTS=14 | N_CUR=9 | N_030=0 | N_060=1 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=4 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=8076 | BAL_CUR=4669 | BAL_030=0 | BAL_060=1222 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=2185 | BAL_BKR=0 | BAL_MISC=0 | PMT=917 | HIGHCREDIT=7190 | N_POS_BAL=10 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36337 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2021Q1 | ORIGINATIONRISKSCORE=300-529 | CURRENTRISKSCORE=300-529 | TERM=7-12 | CONSUMERAGE=45-54 | N_ACCTS=7 | N_CUR=4 | N_030=0 | N_060=0 | N_090=0 | N_120=2 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=1 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=4507 | BAL_CUR=3735 |"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk25",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "| N_090=0 | N_120=2 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=1 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=4507 | BAL_CUR=3735 |\nN_090=0 | N_120=2 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=1 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=4507 | BAL_CUR=3735 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=532 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=240 | BAL_BKR=0 | BAL_MISC=0 | PMT=519 | HIGHCREDIT=5117 | N_POS_BAL=5 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36335 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2021Q1 | ORIGINATIONRISKSCORE=620-659 | CURRENTRISKSCORE=620-659 | TERM=7-12 | CONSUMERAGE=55-64 | N_ACCTS=34 | N_CUR=32 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=34102 | BAL_CUR=31639 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=2463 | BA"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk26",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "| BAL_CUR=31639 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=2463 | BAL_BKR=0 | BAL_MISC=0 | PMT=3562 | HIGHCREDIT=32976 | N_POS_BAL=32 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36358 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=530-579 | CURRENTRISKSCORE=530-579 | TERM=7-12 | CONSUMERAGE=45-54 | N_ACCTS=6 | N_CUR=2 | N_030=2 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=2226 | BAL_CUR=492 | BAL_030=997 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=737 | BAL_BKR=0 | BAL_MISC=0 | PMT=302 | HIGHCREDIT=2279 | N_POS_BAL=4 | META_REVISION=SAMPLE_REVISION | META_F"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk27",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "POSITIVE=737 | BAL_BKR=0 | BAL_MISC=0 | PMT=302 | HIGHCREDIT=2279 | N_POS_BAL=4 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36427 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2021Q1 | ORIGINATIONRISKSCORE=580-619 | CURRENTRISKSCORE=580-619 | TERM=7-12 | CONSUMERAGE=35-44 | N_ACCTS=19 | N_CUR=17 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=19574 | BAL_CUR=17669 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=1905 | BAL_BKR=0 | BAL_MISC=0 | PMT=1969 | HIGHCREDIT=16448 | N_POS_BAL=17 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36464 | PRODUCTCATEGORY=CFI | ORIGINAT"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk28",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "PLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36464 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=530-579 | CURRENTRISKSCORE=530-579 | TERM=7-12 | CONSUMERAGE=55-64 | N_ACCTS=12 | N_CUR=6 | N_030=2 | N_060=1 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=3 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=8944 | BAL_CUR=4610 | BAL_030=1529 | BAL_060=593 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=2212 | BAL_BKR=0 | BAL_MISC=0 | PMT=959 | HIGHCREDIT=8091 | N_POS_BAL=9 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36473 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=620-659 | CURRENTRISKSCORE=620-659 | TERM=7-12 | CONSUMERAG"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk29",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "EGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=620-659 | CURRENTRISKSCORE=620-659 | TERM=7-12 | CONSUMERAGE=65-74 | N_ACCTS=6 | N_CUR=3 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=3 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=4526 | BAL_CUR=2535 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=1991 | BAL_BKR=0 | BAL_MISC=0 | PMT=356 | HIGHCREDIT=3374 | N_POS_BAL=3 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36537 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q3 | ORIGINATIONRISKSCORE=620-659 | CURRENTRISKSCORE=620-659 | TERM=7-12 | CONSUMERAGE=55-64 | N_ACCTS=5 | N_CUR=3 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSIT"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk30",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "2 | CONSUMERAGE=55-64 | N_ACCTS=5 | N_CUR=3 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=1576 | BAL_CUR=554 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=1022 | BAL_BKR=0 | BAL_MISC=0 | PMT=156 | HIGHCREDIT=1256 | N_POS_BAL=3 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36604 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q3 | ORIGINATIONRISKSCORE=300-529 | CURRENTRISKSCORE=300-529 | TERM=7-12 | CONSUMERAGE=35-44 | N_ACCTS=4 | N_CUR=2 | N_030=0 | N_060=0 | N_090=0 | N_120=2 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=0 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=2375 | BAL_CUR=18 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120="
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk31",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "_CLOSED_POSITIVE=0 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=2375 | BAL_CUR=18 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=2357 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=243 | HIGHCREDIT=1941 | N_POS_BAL=4 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36612 | PRODUCTCATEGORY=AB2 | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=580-619 | CURRENTRISKSCORE=580-619 | TERM=7-12 | CONSUMERAGE=25-34 | N_ACCTS=7 | N_CUR=5 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=5271 | BAL_CUR=3439 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=1832 | BAL_BKR=0 | BAL_MISC=0 | PMT=503 | HIGHCREDIT=4547"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk32",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "90=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=1832 | BAL_BKR=0 | BAL_MISC=0 | PMT=503 | HIGHCREDIT=4547\n0=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=1832 | BAL_BKR=0 | BAL_MISC=0 | PMT=503 | HIGHCREDIT=4547 | N_POS_BAL=5 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36744 | PRODUCTCATEGORY=AB2 | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=530-579 | CURRENTRISKSCORE=530-579 | TERM=7-12 | CONSUMERAGE=35-44 | N_ACCTS=7 | N_CUR=4 | N_030=2 | N_060=1 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=0 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=5062 | BAL_CUR=3350 | BAL_030=762 | BAL_060=950 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=686 | HIGHCREDIT=6187 | N_POS_BAL=7 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk33",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "IGHCREDIT=6187 | N_POS_BAL=7 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36786 | PRODUCTCATEGORY=AB2 | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=580-619 | CURRENTRISKSCORE=620-659 | TERM=7-12 | CONSUMERAGE=25-34 | N_ACCTS=4 | N_CUR=2 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=2302 | BAL_CUR=1005 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=1297 | BAL_BKR=0 | BAL_MISC=0 | PMT=206 | HIGHCREDIT=1706 | N_POS_BAL=2 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36867 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=580-619 | CURRENT"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk34",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "MBER=nan\nSTATE=AL | ZIP=36867 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=580-619 | CURRENTRISKSCORE=580-619 | TERM=7-12 | CONSUMERAGE=55-64 | N_ACCTS=10 | N_CUR=6 | N_030=1 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=3 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=7797 | BAL_CUR=4566 | BAL_030=1071 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=2160 | BAL_BKR=0 | BAL_MISC=0 | PMT=785 | HIGHCREDIT=7128 | N_POS_BAL=7 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36867 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=620-659 | CURRENTRISKSCORE=620-659 | TERM=7-12 | CONSUMERAGE=55-64 | N_ACCTS=8 | N_CUR=3 | N_030=1 | N_060=0 | N_090=0"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk35",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "E=620-659 | CURRENTRISKSCORE=620-659 | TERM=7-12 | CONSUMERAGE=55-64 | N_ACCTS=8 | N_CUR=3 | N_030=1 | N_060=0 | N_090=0\n=620-659 | CURRENTRISKSCORE=620-659 | TERM=7-12 | CONSUMERAGE=55-64 | N_ACCTS=8 | N_CUR=3 | N_030=1 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=4 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=4157 | BAL_CUR=2393 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=1764 | BAL_BKR=0 | BAL_MISC=0 | PMT=339 | HIGHCREDIT=3572 | N_POS_BAL=3 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36867 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=620-659 | CURRENTRISKSCORE=660-699 | TERM=7-12 | CONSUMERAGE=45-54 | N_ACCTS=6 | N_CUR=4 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=2387 | BAL_CUR=20"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk36",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "0=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=2387 | BAL_CUR=2081 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=306 | BAL_BKR=0 | BAL_MISC=0 | PMT=402 | HIGHCREDIT=3349 | N_POS_BAL=4 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36862 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=580-619 | CURRENTRISKSCORE=620-659 | TERM=7-12 | CONSUMERAGE=55-64 | N_ACCTS=16 | N_CUR=13 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=3 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=10723 | BAL_CUR=7897 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=2826 |"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk37",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "0723 | BAL_CUR=7897 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=2826 |\n723 | BAL_CUR=7897 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=2826 | BAL_BKR=0 | BAL_MISC=0 | PMT=1288 | HIGHCREDIT=10364 | N_POS_BAL=13 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AL | ZIP=36877 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=620-659 | CURRENTRISKSCORE=580-619 | TERM=7-12 | CONSUMERAGE=35-44 | N_ACCTS=4 | N_CUR=2 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=3892 | BAL_CUR=1477 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=2415 | BAL_BKR=0 | BAL_MISC=0 | PMT=224 | HIGHCREDIT=2074 | N_POS_BAL=2 | META_REVISION=SAMPLE_REVISION | META"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk38",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "_POSITIVE=2415 | BAL_BKR=0 | BAL_MISC=0 | PMT=224 | HIGHCREDIT=2074 | N_POS_BAL=2 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AR | ZIP=72715 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2016Q1 | ORIGINATIONRISKSCORE=780-809 | CURRENTRISKSCORE=780-809 | TERM=MISSING | CONSUMERAGE=45-54 | N_ACCTS=4 | N_CUR=2 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=300 | BAL_CUR=300 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=29 | HIGHCREDIT=8500 | N_POS_BAL=1 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AR | ZIP=72767 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTA"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk39",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "SION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AR | ZIP=72767 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=300-529 | CURRENTRISKSCORE=530-579 | TERM=7-12 | CONSUMERAGE=35-44 | N_ACCTS=9 | N_CUR=5 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=4 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=6816 | BAL_CUR=3504 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=3312 | BAL_BKR=0 | BAL_MISC=0 | PMT=616 | HIGHCREDIT=4431 | N_POS_BAL=5 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AR | ZIP=72767 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=530-579 | CURRENTRISKSCORE=580-619 | TERM=7-12 | CONSUMERAGE=25-34 | N_AC"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk40",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "IGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=530-579 | CURRENTRISKSCORE=580-619 | TERM=7-12 | CONSUMERAGE=25-34 | N_ACCTS=13 | N_CUR=8 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=5 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=8332 | BAL_CUR=4750 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=3582 | BAL_BKR=0 | BAL_MISC=0 | PMT=847 | HIGHCREDIT=7096 | N_POS_BAL=8 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AR | ZIP=72908 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=530-579 | CURRENTRISKSCORE=580-619 | TERM=7-12 | CONSUMERAGE=55-64 | N_ACCTS=7 | N_CUR=5 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk41",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "GE=55-64 | N_ACCTS=7 | N_CUR=5 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=4253 | BAL_CUR=2527 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=1726 | BAL_BKR=0 | BAL_MISC=0 | PMT=519 | HIGHCREDIT=3625 | N_POS_BAL=5 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AR | ZIP=72908 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=580-619 | CURRENTRISKSCORE=580-619 | TERM=7-12 | CONSUMERAGE=45-54 | N_ACCTS=7 | N_CUR=5 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=5798 | BAL_CUR=4221 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FC"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk42",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "TIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=5798 | BAL_CUR=4221 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=1577 | BAL_BKR=0 | BAL_MISC=0 | PMT=607 | HIGHCREDIT=4847 | N_POS_BAL=5 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AZ | ZIP=85022 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2018Q2 | ORIGINATIONRISKSCORE=700-739 | CURRENTRISKSCORE=740-779 | TERM=MISSING | CONSUMERAGE=65-74 | N_ACCTS=4 | N_CUR=2 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=0 | BAL_CUR=0 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=0 | HIGHCREDIT=5751 | N_POS_BAL=0 | ME"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk43",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=0 | HIGHCREDIT=5751 | N_POS_BAL=0 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AZ | ZIP=85047 | PRODUCTCATEGORY=CFI | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=620-659 | CURRENTRISKSCORE=660-699 | TERM=25-59 | CONSUMERAGE=35-44 | N_ACCTS=5 | N_CUR=3 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=9107 | BAL_CUR=5992 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=3115 | BAL_BKR=0 | BAL_MISC=0 | PMT=301 | HIGHCREDIT=11652 | N_POS_BAL=3 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AZ | ZIP=85262 |"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk44",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "N_POS_BAL=3 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AZ | ZIP=85262 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2018Q1 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=75+ | N_ACCTS=5 | N_CUR=3 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=2105 | BAL_CUR=2105 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=63 | HIGHCREDIT=21613 | N_POS_BAL=1 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AZ | ZIP=85287 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2020Q1 | ORIGINATIONRISKSCORE=620-659 | CURRENTRISKSCORE=700-739 |"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk45",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "ZIP=85287 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2020Q1 | ORIGINATIONRISKSCORE=620-659 | CURRENTRISKSCORE=700-739 | TERM=MISSING | CONSUMERAGE=25-34 | N_ACCTS=5 | N_CUR=2 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=1 | TOTAL_BALANCE=54 | BAL_CUR=54 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=28 | HIGHCREDIT=1600 | N_POS_BAL=1 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AZ | ZIP=85363 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2018Q1 | ORIGINATIONRISKSCORE=780-809 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=75+ | N_ACCTS=4 | N_CUR=2 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk46",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "810-850 | TERM=MISSING | CONSUMERAGE=75+ | N_ACCTS=4 | N_CUR=2 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=871 | BAL_CUR=871 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=72 | HIGHCREDIT=8500 | N_POS_BAL=1 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AZ | ZIP=85373 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2015Q3 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=75+ | N_ACCTS=4 | N_CUR=2 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=0 | BAL_CUR=0 | BAL_030=0 | BAL_060=0 | BAL_090=0"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk47",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=0 | BAL_CUR=0 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=0 | HIGHCREDIT=7857 | N_POS_BAL=0 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AZ | ZIP=85388 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2017Q4 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=65-74 | N_ACCTS=28 | N_CUR=26 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=8441 | BAL_CUR=8441 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=360 | HIGHCRED"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk48",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=360 | HIGHCREDIT=180337 | N_POS_BAL=5 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=AZ | ZIP=85393 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2017Q2 | ORIGINATIONRISKSCORE=700-739 | CURRENTRISKSCORE=700-739 | TERM=MISSING | CONSUMERAGE=35-44 | N_ACCTS=5 | N_CUR=3 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=2748 | BAL_CUR=2723 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=25 | BAL_BKR=0 | BAL_MISC=0 | PMT=115 | HIGHCREDIT=8700 | N_POS_BAL=1 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk49",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "MT=115 | HIGHCREDIT=8700 | N_POS_BAL=1 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=90008 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2019Q4 | ORIGINATIONRISKSCORE=700-739 | CURRENTRISKSCORE=620-659 | TERM=MISSING | CONSUMERAGE=25-34 | N_ACCTS=4 | N_CUR=2 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=1825 | BAL_CUR=1823 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=2 | BAL_BKR=0 | BAL_MISC=0 | PMT=100 | HIGHCREDIT=5500 | N_POS_BAL=2 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=90608 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2018Q1 | ORIGINATIONRISKSCORE=810-850"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk50",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "ILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=90608 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2018Q1 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=65-74 | N_ACCTS=11 | N_CUR=8 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=3 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=0 | BAL_CUR=0 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=0 | HIGHCREDIT=38181 | N_POS_BAL=0 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=90655 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2016Q1 | ORIGINATIONRISKSCORE=740-779 | CURRENTRISKSCORE=740-779 | TERM=MISSING | CONSUMERAGE=35-44 | N_ACCTS=8 | N_CUR=6 | N_030=0 | N_060=0 | N_090"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk51",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "=740-779 | CURRENTRISKSCORE=740-779 | TERM=MISSING | CONSUMERAGE=35-44 | N_ACCTS=8 | N_CUR=6 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=3772 | BAL_CUR=3772 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=137 | HIGHCREDIT=21001 | N_POS_BAL=2 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=90668 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2020Q1 | ORIGINATIONRISKSCORE=740-779 | CURRENTRISKSCORE=740-779 | TERM=MISSING | CONSUMERAGE=25-34 | N_ACCTS=11 | N_CUR=9 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=1466 | BAL_C"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk52",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=1466 | BAL_CUR=1466 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=52 | HIGHCREDIT=56537 | N_POS_BAL=1 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=91002 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2018Q2 | ORIGINATIONRISKSCORE=780-809 | CURRENTRISKSCORE=780-809 | TERM=MISSING | CONSUMERAGE=65-74 | N_ACCTS=8 | N_CUR=6 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=0 | BAL_CUR=0 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BK"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk53",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "E=0 | BAL_CUR=0 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=0 | HIGHCREDIT=18505 | N_POS_BAL=0 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=91306 | PRODUCTCATEGORY=F1 | ORIGINATIONVINTAGE=2018Q2 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=75+ | N_ACCTS=22 | N_CUR=20 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=22116 | BAL_CUR=22116 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=528 | HIGHCREDIT=75516 | N_POS_BAL=1 | META_REVISION=SAMPLE_REVISION | META_FILENAM"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk54",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "IVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=528 | HIGHCREDIT=75516 | N_POS_BAL=1 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=91347 | PRODUCTCATEGORY=F1 | ORIGINATIONVINTAGE=2017Q4 | ORIGINATIONRISKSCORE=740-779 | CURRENTRISKSCORE=780-809 | TERM=MISSING | CONSUMERAGE=65-74 | N_ACCTS=5 | N_CUR=3 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=0 | BAL_CUR=0 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=0 | HIGHCREDIT=14000 | N_POS_BAL=0 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=91702 | PRODUCTCATEGORY=F2 | ORIGINATIONVINTAGE=2018Q1 | OR"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk55",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "ILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=91702 | PRODUCTCATEGORY=F2 | ORIGINATIONVINTAGE=2018Q1 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=55-64 | N_ACCTS=24 | N_CUR=20 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=4 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=1873 | BAL_CUR=1873 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=206 | HIGHCREDIT=149737 | N_POS_BAL=1 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=91735 | PRODUCTCATEGORY=F2 | ORIGINATIONVINTAGE=2018Q2 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=65-74 | N_ACCTS=15 |"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk56",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "NTAGE=2018Q2 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=65-74 | N_ACCTS=15 | N_CUR=13 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=286 | BAL_CUR=286 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=28 | HIGHCREDIT=47009 | N_POS_BAL=1 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=91762 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2020Q2 | ORIGINATIONRISKSCORE=620-659 | CURRENTRISKSCORE=620-659 | TERM=MISSING | CONSUMERAGE=25-34 | N_ACCTS=7 | N_CUR=5 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MI"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk57",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "| N_ACCTS=7 | N_CUR=5 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=2464 | BAL_CUR=2464 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=174 | HIGHCREDIT=9639 | N_POS_BAL=4 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=91778 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2018Q1 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=55-64 | N_ACCTS=12 | N_CUR=8 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=4 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=0 | BAL_CUR=0 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR="
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk58",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=0 | BAL_CUR=0 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=0 | HIGHCREDIT=39004 | N_POS_BAL=0 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=91786 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2018Q2 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=55-64 | N_ACCTS=32 | N_CUR=30 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=0 | BAL_CUR=0 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=0 | HIGHCREDIT=77123 | N_POS_BAL=0 | META_REVISION=SAM"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk59",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=0 | HIGHCREDIT=77123 | N_POS_BAL=0 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=91917 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2021Q1 | ORIGINATIONRISKSCORE=660-699 | CURRENTRISKSCORE=660-699 | TERM=MISSING | CONSUMERAGE=55-64 | N_ACCTS=15 | N_CUR=13 | N_030=2 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=0 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=8601 | BAL_CUR=7868 | BAL_030=733 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=363 | HIGHCREDIT=33299 | N_POS_BAL=11 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=92003 | PRODUCTCAT"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk60",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "| META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=92003 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2021Q1 | ORIGINATIONRISKSCORE=700-739 | CURRENTRISKSCORE=700-739 | TERM=MISSING | CONSUMERAGE=35-44 | N_ACCTS=5 | N_CUR=3 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=2310 | BAL_CUR=1129 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=1181 | BAL_BKR=0 | BAL_MISC=0 | PMT=86 | HIGHCREDIT=13000 | N_POS_BAL=3 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=92392 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2016Q3 | ORIGINATIONRISKSCORE=660-699 | CURRENTRISKSCORE=740-779 | TERM="
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk61",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "2392 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2016Q3 | ORIGINATIONRISKSCORE=660-699 | CURRENTRISKSCORE=740-779 | TERM=MISSING | CONSUMERAGE=45-54 | N_ACCTS=4 | N_CUR=2 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=1154 | BAL_CUR=1154 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=33 | HIGHCREDIT=13115 | N_POS_BAL=1 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=92587 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2018Q1 | ORIGINATIONRISKSCORE=780-809 | CURRENTRISKSCORE=780-809 | TERM=MISSING | CONSUMERAGE=65-74 | N_ACCTS=5 | N_CUR=3 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SV"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk62",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "80-809 | TERM=MISSING | CONSUMERAGE=65-74 | N_ACCTS=5 | N_CUR=3 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=0 | BAL_CUR=0 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=0 | HIGHCREDIT=13000 | N_POS_BAL=0 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=92642 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2018Q1 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=55-64 | N_ACCTS=9 | N_CUR=7 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=0 | BAL_CUR=0 | BAL_030=0 | BAL_060=0 | BAL_090=0"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk63",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=0 | BAL_CUR=0 | BAL_030=0 | BAL_060=0 | BAL_090=0\n| N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=0 | BAL_CUR=0 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=0 | HIGHCREDIT=27387 | N_POS_BAL=0 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=92805 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2020Q1 | ORIGINATIONRISKSCORE=620-659 | CURRENTRISKSCORE=700-739 | TERM=MISSING | CONSUMERAGE=45-54 | N_ACCTS=8 | N_CUR=6 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=1540 | BAL_CUR=74 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=1466 | BAL_BKR=0 | BAL_MISC=0 | PMT=32 | HIGHCREDIT"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk64",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=1466 | BAL_BKR=0 | BAL_MISC=0 | PMT=32 | HIGHCREDIT=13650 | N_POS_BAL=1 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=92887 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2016Q4 | ORIGINATIONRISKSCORE=780-809 | CURRENTRISKSCORE=780-809 | TERM=MISSING | CONSUMERAGE=45-54 | N_ACCTS=5 | N_CUR=3 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=0 | BAL_CUR=0 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=0 | HIGHCREDIT=7002 | N_POS_BAL=0 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=C"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk65",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "HCREDIT=7002 | N_POS_BAL=0 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=92885 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2017Q1 | ORIGINATIONRISKSCORE=700-739 | CURRENTRISKSCORE=740-779 | TERM=MISSING | CONSUMERAGE=45-54 | N_ACCTS=9 | N_CUR=7 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=2220 | BAL_CUR=2220 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=28 | HIGHCREDIT=33001 | N_POS_BAL=1 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=93533 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2020Q1 | ORIGINATIONRISKSCORE=580-619 | CURRENTRI"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk66",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "ER=nan\nSTATE=CA | ZIP=93533 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2020Q1 | ORIGINATIONRISKSCORE=580-619 | CURRENTRISKSCORE=660-699 | TERM=MISSING | CONSUMERAGE=25-34 | N_ACCTS=4 | N_CUR=2 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=0 | BAL_CUR=0 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=0 | HIGHCREDIT=4500 | N_POS_BAL=0 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=93902 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2017Q1 | ORIGINATIONRISKSCORE=740-779 | CURRENTRISKSCORE=780-809 | TERM=MISSING | CONSUMERAGE=35-44 | N_ACCTS=9 | N_CUR=7 | N_030=0 | N_060=0 | N_090=0 | N_120=0 |"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk67",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "RENTRISKSCORE=780-809 | TERM=MISSING | CONSUMERAGE=35-44 | N_ACCTS=9 | N_CUR=7 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=0 | BAL_CUR=0 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=0 | HIGHCREDIT=36001 | N_POS_BAL=0 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=94531 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2018Q1 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=65-74 | N_ACCTS=17 | N_CUR=14 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=3 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=5188 | BAL_CUR=5188 | BAL_030=0 |"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk68",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=3 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=5188 | BAL_CUR=5188 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=285 | HIGHCREDIT=87107 | N_POS_BAL=2 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=94565 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2019Q3 | ORIGINATIONRISKSCORE=580-619 | CURRENTRISKSCORE=580-619 | TERM=MISSING | CONSUMERAGE=45-54 | N_ACCTS=5 | N_CUR=3 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=3331 | BAL_CUR=3124 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=207 | BAL_BKR=0 | BAL_MI"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk69",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "4 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=207 | BAL_BKR=0 | BAL_MISC=0 | PMT=134 | HIGHCREDIT=4300 | N_POS_BAL=3 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=95624 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2018Q1 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=65-74 | N_ACCTS=9 | N_CUR=7 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=0 | BAL_CUR=0 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=0 | HIGHCREDIT=45417 | N_POS_BAL=0 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk70",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "| BAL_MISC=0 | PMT=0 | HIGHCREDIT=45417 | N_POS_BAL=0 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=95636 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2018Q2 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=65-74 | N_ACCTS=20 | N_CUR=18 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=5236 | BAL_CUR=5236 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=578 | HIGHCREDIT=111510 | N_POS_BAL=3 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=95742 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2017Q4 | ORIGINATI"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk71",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CA | ZIP=95742 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2017Q4 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=65-74 | N_ACCTS=12 | N_CUR=10 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=16010 | BAL_CUR=16010 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=621 | HIGHCREDIT=80402 | N_POS_BAL=4 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=CO | ZIP=80024 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2018Q2 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=65-74 | N_ACCTS=22 | N_CU"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk72",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "=2018Q2 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=65-74 | N_ACCTS=22 | N_CUR=18 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=4 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=24 | BAL_CUR=24 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=24 | HIGHCREDIT=45517 | N_POS_BAL=1 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=DE | ZIP=19962 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2018Q1 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=55-64 | N_ACCTS=5 | N_CUR=3 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 |"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk73",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "CTS=5 | N_CUR=3 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 |\nTS=5 | N_CUR=3 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=23 | BAL_CUR=23 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=23 | HIGHCREDIT=10002 | N_POS_BAL=1 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=FL | ZIP=32154 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2018Q1 | ORIGINATIONRISKSCORE=780-809 | CURRENTRISKSCORE=780-809 | TERM=MISSING | CONSUMERAGE=75+ | N_ACCTS=12 | N_CUR=9 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=3 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=0 | BAL_CUR=0 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSE"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk74",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "MISC=0 | TOTAL_BALANCE=0 | BAL_CUR=0 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=0 | HIGHCREDIT=41004 | N_POS_BAL=0 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=FL | ZIP=32162 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2020Q4 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=780-809 | TERM=MISSING | CONSUMERAGE=65-74 | N_ACCTS=14 | N_CUR=12 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=-1 | TOTAL_BALANCE=9530 | BAL_CUR=9412 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=118 | BAL_BKR=0 | BAL_MISC=0 | PMT=212 | HIGHCREDIT=55300 | N_POS_BAL=4 | META_REVISION=SAMPL"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk75",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "VR=0 | BAL_CLOSED_POSITIVE=118 | BAL_BKR=0 | BAL_MISC=0 | PMT=212 | HIGHCREDIT=55300 | N_POS_BAL=4 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=FL | ZIP=32947 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2018Q1 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=75+ | N_ACCTS=24 | N_CUR=22 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=2099 | BAL_CUR=2099 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=93 | HIGHCREDIT=136408 | N_POS_BAL=3 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=FL | ZIP=33071 | PRODUCTCATEGORY=C"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk76",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=FL | ZIP=33071 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2017Q3 | ORIGINATIONRISKSCORE=700-739 | CURRENTRISKSCORE=740-779 | TERM=MISSING | CONSUMERAGE=45-54 | N_ACCTS=9 | N_CUR=7 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=1656 | BAL_CUR=1656 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=126 | HIGHCREDIT=28118 | N_POS_BAL=3 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=FL | ZIP=33146 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2018Q1 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=810-850 | TERM=MISSING |"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk77",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "ODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2018Q1 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=65-74 | N_ACCTS=9 | N_CUR=6 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=3 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=1743 | BAL_CUR=1743 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=88 | HIGHCREDIT=40502 | N_POS_BAL=2 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=FL | ZIP=33142 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2019Q3 | ORIGINATIONRISKSCORE=620-659 | CURRENTRISKSCORE=300-529 | TERM=MISSING | CONSUMERAGE=45-54 | N_ACCTS=6 | N_CUR=3 | N_030=0 | N_060=1 | N_090=0 | N_120=2 | N_FCS=0 | N_SVR=0 | N_C"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk78",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "TERM=MISSING | CONSUMERAGE=45-54 | N_ACCTS=6 | N_CUR=3 | N_030=0 | N_060=1 | N_090=0 | N_120=2 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=0 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=6149 | BAL_CUR=3090 | BAL_030=0 | BAL_060=969 | BAL_090=0 | BAL_120=2090 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=284 | HIGHCREDIT=6675 | N_POS_BAL=6 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=FL | ZIP=33327 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2016Q4 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=75+ | N_ACCTS=8 | N_CUR=5 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=3 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=0 | BAL_CUR=0 | BAL_030=0 | BAL_060=0 | BAL_090=0"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk79",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "0 | N_SVR=0 | N_CLOSED_POSITIVE=3 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=0 | BAL_CUR=0 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=0 | HIGHCREDIT=30500 | N_POS_BAL=0 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=FL | ZIP=33322 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2016Q2 | ORIGINATIONRISKSCORE=780-809 | CURRENTRISKSCORE=780-809 | TERM=MISSING | CONSUMERAGE=35-44 | N_ACCTS=4 | N_CUR=2 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=42 | BAL_CUR=42 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=28 | HIGHCREDIT=271"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk80",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=28 | HIGHCREDIT=27100 | N_POS_BAL=1 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=FL | ZIP=33478 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2016Q4 | ORIGINATIONRISKSCORE=780-809 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=55-64 | N_ACCTS=5 | N_CUR=3 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=0 | BAL_CUR=0 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=0 | HIGHCREDIT=14501 | N_POS_BAL=0 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=FL |"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk81",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "DIT=14501 | N_POS_BAL=0 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=FL | ZIP=33812 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2017Q3 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=75+ | N_ACCTS=4 | N_CUR=2 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=225 | BAL_CUR=225 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=29 | HIGHCREDIT=8346 | N_POS_BAL=1 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=FL | ZIP=33822 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2018Q2 | ORIGINATIONRISKSCORE=700-739 | CURRENTRISKSCORE="
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk82",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "TATE=FL | ZIP=33822 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2018Q2 | ORIGINATIONRISKSCORE=700-739 | CURRENTRISKSCORE=700-739 | TERM=MISSING | CONSUMERAGE=65-74 | N_ACCTS=4 | N_CUR=2 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=75 | BAL_CUR=75 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=21 | HIGHCREDIT=7500 | N_POS_BAL=1 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=FL | ZIP=33856 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2021Q1 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=65-74 | N_ACCTS=28 | N_CUR=26 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk83",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "ISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=65-74 | N_ACCTS=28 | N_CUR=26 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=24044 | BAL_CUR=24044 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=787 | HIGHCREDIT=133100 | N_POS_BAL=14 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=FL | ZIP=34234 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2017Q4 | ORIGINATIONRISKSCORE=780-809 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=75+ | N_ACCTS=8 | N_CUR=6 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=0 | BAL_CUR=0 | BAL_030=0 |"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk84",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "0=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=0 | BAL_CUR=0 | BAL_030=0 |\n=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=0 | BAL_CUR=0 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=0 | HIGHCREDIT=29511 | N_POS_BAL=0 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan\nSTATE=FL | ZIP=34276 | PRODUCTCATEGORY=CFR | ORIGINATIONVINTAGE=2020Q3 | ORIGINATIONRISKSCORE=810-850 | CURRENTRISKSCORE=810-850 | TERM=MISSING | CONSUMERAGE=45-54 | N_ACCTS=4 | N_CUR=2 | N_030=0 | N_060=0 | N_090=0 | N_120=0 | N_FCS=0 | N_SVR=0 | N_CLOSED_POSITIVE=2 | N_BKR=0 | N_MISC=0 | TOTAL_BALANCE=2228 | BAL_CUR=2228 | BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0"
+  },
+  {
+    "chunk_id": "snowflake_exports/marketplace_sample_rows.txt::chunk85",
+    "doc_id": "snowflake_exports/marketplace_sample_rows.txt",
+    "path": "docs\\snowflake_exports\\marketplace_sample_rows.txt",
+    "title": "snowflake_exports/marketplace_sample_rows.txt",
+    "source_type": "document",
+    "modality": "text",
+    "text": "| BAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0\nBAL_030=0 | BAL_060=0 | BAL_090=0 | BAL_120=0 | BAL_FCS=0 | BAL_SVR=0 | BAL_CLOSED_POSITIVE=0 | BAL_BKR=0 | BAL_MISC=0 | PMT=42 | HIGHCREDIT=23600 | N_POS_BAL=1 | META_REVISION=SAMPLE_REVISION | META_FILENAME=sample.csv | META_FILE_ROW_NUMBER=nan"
+  }
+]

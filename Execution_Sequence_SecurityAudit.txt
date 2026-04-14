@@ -1,0 +1,2 @@
+python run_security_eval.py --examples red_team_suite.jsonl --out outputs/security_eval_results.csv --metrics-out outputs/security_eval_metrics.json
+python api_key_audit.py --repo . --out outputs/api_key_audit.json

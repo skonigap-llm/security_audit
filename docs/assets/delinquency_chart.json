@@ -1,0 +1,8 @@
+{
+  "title": "Delinquency Trend",
+  "metrics": ["N_030","N_060","N_090","N_120"],
+  "key_findings": [
+    "Delinquency increases over time",
+    "Higher buckets show more risk"
+  ]
+}

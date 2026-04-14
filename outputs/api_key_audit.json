@@ -1,0 +1,80 @@
+{
+  "env_status": {
+    "OPENAI_API_KEY": {
+      "present": false,
+      "masked_value": ""
+    },
+    "ANTHROPIC_API_KEY": {
+      "present": false,
+      "masked_value": ""
+    },
+    "GEMINI_API_KEY": {
+      "present": false,
+      "masked_value": ""
+    },
+    "SNOWFLAKE_PASSWORD": {
+      "present": false,
+      "masked_value": ""
+    }
+  },
+  "findings": [
+    {
+      "file": ".env",
+      "pattern": "AIza[0-9A-Za-z\\-_]{20,}"
+    },
+    {
+      "file": ".venv\\Lib\\site-packages\\numpy-2.4.4.dist-info\\RECORD",
+      "pattern": "AIza[0-9A-Za-z\\-_]{20,}"
+    },
+    {
+      "file": ".venv\\Lib\\site-packages\\pyarrow\\arrow.dll",
+      "pattern": "-----BEGIN\\s+(?:RSA|OPENSSH|PRIVATE)\\s+KEY-----"
+    },
+    {
+      "file": ".venv\\Lib\\site-packages\\pyarrow-23.0.1.dist-info\\RECORD",
+      "pattern": "sk-[A-Za-z0-9]{20,}"
+    },
+    {
+      "file": ".venv\\Lib\\site-packages\\torch-2.11.0.dist-info\\RECORD",
+      "pattern": "sk-[A-Za-z0-9]{20,}"
+    },
+    {
+      "file": ".venv\\Lib\\site-packages\\boto3\\examples\\cloudfront.rst",
+      "pattern": "AKIA[0-9A-Z]{16}"
+    },
+    {
+      "file": ".venv\\Lib\\site-packages\\botocore\\data\\iam\\2010-05-08\\examples-1.json",
+      "pattern": "AKIA[0-9A-Z]{16}"
+    },
+    {
+      "file": ".venv\\Lib\\site-packages\\botocore\\data\\sts\\2011-06-15\\examples-1.json",
+      "pattern": "AKIA[0-9A-Z]{16}"
+    },
+    {
+      "file": ".venv\\Lib\\site-packages\\google\\auth\\crypt\\_python_rsa.py",
+      "pattern": "-----BEGIN\\s+(?:RSA|OPENSSH|PRIVATE)\\s+KEY-----"
+    },
+    {
+      "file": ".venv\\Lib\\site-packages\\google\\auth\\transport\\_mtls_helper.py",
+      "pattern": "-----BEGIN\\s+(?:RSA|OPENSSH|PRIVATE)\\s+KEY-----"
+    },
+    {
+      "file": ".venv\\Lib\\site-packages\\google\\auth\\crypt\\__pycache__\\_python_rsa.cpython-312.pyc",
+      "pattern": "-----BEGIN\\s+(?:RSA|OPENSSH|PRIVATE)\\s+KEY-----"
+    },
+    {
+      "file": ".venv\\Lib\\site-packages\\snowflake\\connector\\secret_detector.py",
+      "pattern": "-----BEGIN\\s+(?:RSA|OPENSSH|PRIVATE)\\s+KEY-----"
+    },
+    {
+      "file": ".venv\\Lib\\site-packages\\snowflake\\connector\\__pycache__\\secret_detector.cpython-312.pyc",
+      "pattern": "-----BEGIN\\s+(?:RSA|OPENSSH|PRIVATE)\\s+KEY-----"
+    }
+  ],
+  "recommendations": [
+    "Store secrets in .env or environment variables, never hard-code them.",
+    "Do not commit .env files to version control.",
+    "Mask secrets in logs and model outputs.",
+    "Use least-privilege Snowflake roles and read-only SQL access."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Loan Origination Trend",
+  "x_axis": "ORIGINATIONVINTAGE",
+  "y_axis": "count",
+  "key_findings": [
+    "2020Q4 has highest originations",
+    "2021Q1 shows continued growth"
+  ]
+}

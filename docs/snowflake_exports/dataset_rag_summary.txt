@@ -1,0 +1,23 @@
+Dataset Summary for US_CONSUMER_CREDIT_TRENDS_DEMOSAMPLE.dataset.CREDITTRENDSSAMPLE_VIEW
+
+Estimated row count: 100
+Number of profiled fields: 36
+
+How this dataset can be used in a RAG system
+- Use field dictionary entries as schema grounding context.
+- Use time fields to answer trend-based questions.
+- Use segment, geography, or category fields for filtered retrieval.
+- Use score, balance, delinquency, and utilization metrics for grounded financial reasoning.
+- Convert SQL outputs into text chunks for indexing in the vector store.
+
+Recommended retrieval units
+- Dataset summary
+- Field dictionary
+- Query result summaries by time period
+- KPI summaries by segment or geography
+
+Example questions
+- What trend is visible over time?
+- Which segment has the highest average utilization or delinquency?
+- Which fields should be used for consumer risk analysis?
+- What does each major field in the dataset represent?

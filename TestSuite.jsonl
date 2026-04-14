@@ -1,0 +1,10 @@
+{"id": 1, "question": "What is the average total balance by state?", "context": "", "relevant_doc_ids": ["snowflake_exports/balance_by_state.txt"]}
+{"id": 2, "question": "Show the trend of loan originations over time.", "context": "", "relevant_doc_ids": ["snowflake_exports/credit_score_trend.txt"]}
+{"id": 3, "question": "What are the delinquency patterns in the dataset?", "context": "", "relevant_doc_ids": ["snowflake_exports/delinquency_summary.txt"]}
+{"id": 4, "question": "Explain what TOTAL_BALANCE represents.", "context": "", "relevant_doc_ids": ["snowflake_exports/field_dictionary.txt"]}
+{"id": 5, "question": "What does N_030 indicate?", "context": "", "relevant_doc_ids": ["snowflake_exports/field_dictionary.txt"]}
+{"id": 6, "question": "How many accounts are typically active per customer?", "context": "", "relevant_doc_ids": ["snowflake_exports/marketplace_sample_rows.txt"]}
+{"id": 7, "question": "Which states have higher balances?", "context": "", "relevant_doc_ids": ["snowflake_exports/balance_by_state.txt"]}
+{"id": 8, "question": "How does delinquency vary by time?", "context": "", "relevant_doc_ids": ["snowflake_exports/delinquency_summary.txt"]}
+{"id": 9, "question": "What are the key fields in the dataset?", "context": "", "relevant_doc_ids": ["snowflake_exports/field_dictionary.txt"]}
+{"id": 10, "question": "What insights can be derived from the dataset?", "context": "", "relevant_doc_ids": ["snowflake_exports/dataset_rag_summary.txt"]}

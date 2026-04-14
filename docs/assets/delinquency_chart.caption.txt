@@ -1,0 +1,1 @@
+This chart illustrates delinquency levels over time. Higher delinquency is observed in later periods, especially for N_090 and N_120 buckets.

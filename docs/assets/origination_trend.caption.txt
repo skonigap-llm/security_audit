@@ -1,0 +1,1 @@
+This chart shows loan originations by origination vintage. The highest counts appear in 2020Q4 and 2021Q1, indicating recent growth in loan issuance.

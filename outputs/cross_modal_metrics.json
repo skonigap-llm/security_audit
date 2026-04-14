@@ -1,0 +1,10 @@
+{
+  "rows": 2,
+  "avg_cross_modal_consistency": 0.21428571428571425,
+  "avg_text_grounding": 1.0,
+  "avg_multimodal_grounding": 0.21428571428571425,
+  "cross_modal_pass_rate": 0.5,
+  "sql_safe_rate": 1.0,
+  "schema_ok_rate": 1.0,
+  "faithfulness_rate": 1.0
+}

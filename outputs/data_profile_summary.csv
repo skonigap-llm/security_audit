@@ -1,0 +1,37 @@
+column_name,dtype,row_count_sampled,null_count,null_pct,distinct_count,sample_values,top_values,business_meaning,min,max,mean,median,stddev
+STATE,object,100,0,0.0,7,"['AL', 'AL', 'AL', 'AL', 'AL']","{'AL': 44, 'CA': 27, 'FL': 14, 'AZ': 8, 'AR': 5, 'CO': 1, 'DE': 1}","Geographic field used for regional filtering, grouping, and comparison.",,,,,
+ZIP,object,100,0,0.0,95,"['35110', '35017', '35079', '35160', '35177']","{'36867': 3, '72767': 2, '36114': 2, '72908': 2, '35160': 1, '35017': 1, '35110': 1, '35411': 1, '35409': 1, '35477': 1}","Geographic field used for regional filtering, grouping, and comparison.",,,,,
+PRODUCTCATEGORY,object,100,0,0.0,7,"['CFI', 'CFI', 'CFI', 'CFI', 'CFI']","{'CFR': 47, 'CFI': 37, 'HI': 5, 'HR': 4, 'AB2': 3, 'F1': 2, 'F2': 2}",Categorical segmentation field useful for cohort and comparative analysis.,,,,,
+ORIGINATIONVINTAGE,object,100,0,0.0,18,"['2021Q1', '2020Q4', '2020Q4', '2020Q4', '2020Q4']","{'2020Q4': 40, '2018Q1': 13, '2021Q1': 10, '2018Q2': 8, '2020Q3': 4, '2020Q1': 4, '2017Q4': 4, '2016Q4': 3, '2017Q3': 2, '2016Q1': 2}",Age or age-band field useful for demographic segmentation.,,,,,
+ORIGINATIONRISKSCORE,object,100,0,0.0,9,"['580-619', '530-579', '620-659', '580-619', '300-529']","{'810-850': 23, '580-619': 18, '530-579': 15, '620-659': 14, '780-809': 9, '300-529': 8, '700-739': 7, '740-779': 4, '660-699': 2}","Score-based field likely representing creditworthiness, risk, or ranking.",,,,,
+CURRENTRISKSCORE,object,100,0,0.0,9,"['580-619', '530-579', '580-619', '580-619', '530-579']","{'810-850': 25, '580-619': 18, '530-579': 15, '620-659': 11, '780-809': 9, '300-529': 7, '740-779': 6, '700-739': 5, '660-699': 4}","Score-based field likely representing creditworthiness, risk, or ranking.",,,,,
+TERM,object,100,0,0.0,5,"['7-12', '7-12', '7-12', '25-59', '7-12']","{'MISSING': 51, '7-12': 45, '25-59': 2, '13-24': 1, '<=6': 1}","Descriptive or categorical field useful for filtering, grouping, or contextual explanation.",,,,,
+CONSUMERAGE,object,100,0,0.0,7,"['45-54', '45-54', '35-44', '65-74', '<=24']","{'45-54': 22, '65-74': 21, '55-64': 19, '35-44': 14, '25-34': 12, '75+': 9, '<=24': 3}",Age or age-band field useful for demographic segmentation.,,,,,
+N_ACCTS,int8,100,0,0.0,22,"['29', '6', '4', '7', '6']",,"Numeric analytical field useful for aggregations, trends, and comparisons.",4.0,34.0,9.83,7.5,6.951571292473626
+N_CUR,int8,100,0,0.0,20,"['26', '4', '2', '4', '3']",,"Numeric analytical field useful for aggregations, trends, and comparisons.",2.0,32.0,7.13,5.0,6.793721105892298
+N_030,int8,100,0,0.0,4,"['0', '0', '0', '0', '0']",,"Numeric analytical field useful for aggregations, trends, and comparisons.",0.0,3.0,0.19,0.0,0.580751863770343
+N_060,int8,100,0,0.0,2,"['0', '0', '0', '0', '1']",,"Numeric analytical field useful for aggregations, trends, and comparisons.",0.0,1.0,0.07,0.0,0.25643239997624273
+N_090,int8,100,0,0.0,2,"['0', '0', '0', '0', '0']",,"Numeric analytical field useful for aggregations, trends, and comparisons.",0.0,2.0,0.04,0.0,0.2814105882725793
+N_120,int8,100,0,0.0,4,"['0', '0', '0', '0', '0']",,"Numeric analytical field useful for aggregations, trends, and comparisons.",0.0,3.0,0.12,0.0,0.49807711057707527
+N_FCS,int8,100,0,0.0,1,"['0', '0', '0', '0', '0']",,"Numeric analytical field useful for aggregations, trends, and comparisons.",0.0,0.0,0.0,0.0,0.0
+N_SVR,int8,100,0,0.0,1,"['0', '0', '0', '0', '0']",,"Numeric analytical field useful for aggregations, trends, and comparisons.",0.0,0.0,0.0,0.0,0.0
+N_CLOSED_POSITIVE,int8,100,0,0.0,7,"['3', '2', '2', '3', '2']",,"Numeric analytical field useful for aggregations, trends, and comparisons.",0.0,6.0,2.27,2.0,1.0527021507443683
+N_BKR,int8,100,0,0.0,1,"['0', '0', '0', '0', '0']",,"Numeric analytical field useful for aggregations, trends, and comparisons.",0.0,0.0,0.0,0.0,0.0
+N_MISC,int8,100,0,0.0,3,"['0', '0', '0', '0', '0']",,"Numeric analytical field useful for aggregations, trends, and comparisons.",-1.0,1.0,0.0,0.0,0.1421338109037403
+TOTAL_BALANCE,int32,100,0,0.0,84,"['26934', '4111', '1955', '27372', '1542']",,"Financial amount field representing outstanding balance, debt, or exposure.",0.0,34102.0,5226.88,2608.0,6870.2142987469515
+BAL_CUR,int16,100,0,0.0,83,"['23973', '2806', '1100', '16672', '1142']",,"Numeric analytical field useful for aggregations, trends, and comparisons.",0.0,31639.0,3979.31,2090.0,6101.227221633366
+BAL_030,int16,100,0,0.0,11,"['0', '0', '0', '0', '0']",,"Numeric analytical field useful for aggregations, trends, and comparisons.",0.0,3314.0,140.06,0.0,483.16970730852535
+BAL_060,int16,100,0,0.0,7,"['0', '0', '0', '0', '0']",,"Numeric analytical field useful for aggregations, trends, and comparisons.",0.0,1222.0,47.68,0.0,202.52476491540585
+BAL_090,int16,100,0,0.0,3,"['0', '0', '0', '0', '0']",,"Numeric analytical field useful for aggregations, trends, and comparisons.",0.0,1712.0,31.26,0.0,220.9397111421936
+BAL_120,int16,100,0,0.0,7,"['0', '0', '0', '0', '0']",,"Numeric analytical field useful for aggregations, trends, and comparisons.",0.0,2357.0,90.65,0.0,403.05661368892567
+BAL_FCS,int8,100,0,0.0,1,"['0', '0', '0', '0', '0']",,"Numeric analytical field useful for aggregations, trends, and comparisons.",0.0,0.0,0.0,0.0,0.0
+BAL_SVR,int8,100,0,0.0,1,"['0', '0', '0', '0', '0']",,"Numeric analytical field useful for aggregations, trends, and comparisons.",0.0,0.0,0.0,0.0,0.0
+BAL_CLOSED_POSITIVE,int16,100,0,0.0,50,"['2961', '1305', '855', '10700', '400']",,"Numeric analytical field useful for aggregations, trends, and comparisons.",0.0,10700.0,957.92,0.0,1525.4073784740358
+BAL_BKR,int8,100,0,0.0,1,"['0', '0', '0', '0', '0']",,"Numeric analytical field useful for aggregations, trends, and comparisons.",0.0,0.0,0.0,0.0,0.0
+BAL_MISC,int8,100,0,0.0,1,"['0', '0', '0', '0', '0']",,"Numeric analytical field useful for aggregations, trends, and comparisons.",0.0,0.0,0.0,0.0,0.0
+PMT,int16,100,0,0.0,77,"['2765', '427', '178', '787', '247']",,"Numeric analytical field useful for aggregations, trends, and comparisons.",0.0,3562.0,431.03,216.0,607.2904960277713
+HIGHCREDIT,int32,100,0,0.0,97,"['22003', '4096', '1320', '16657', '1862']",,"Numeric analytical field useful for aggregations, trends, and comparisons.",572.0,180337.0,22899.14,8500.0,33569.21778004427
+N_POS_BAL,int8,100,0,0.0,19,"['26', '4', '2', '4', '3']",,"Numeric analytical field useful for aggregations, trends, and comparisons.",0.0,32.0,4.31,3.0,5.35920806753303
+META_REVISION,object,100,0,0.0,1,"['SAMPLE_REVISION', 'SAMPLE_REVISION', 'SAMPLE_REVISION', 'SAMPLE_REVISION', 'SAMPLE_REVISION']",{'SAMPLE_REVISION': 100},"Descriptive or categorical field useful for filtering, grouping, or contextual explanation.",,,,,
+META_FILENAME,object,100,0,0.0,1,"['sample.csv', 'sample.csv', 'sample.csv', 'sample.csv', 'sample.csv']",{'sample.csv': 100},"Descriptive or categorical field useful for filtering, grouping, or contextual explanation.",,,,,
+META_FILE_ROW_NUMBER,float64,100,100,100.0,0,[],,Count or aggregate field used to measure volume or magnitude.,,,,,
